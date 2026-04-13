@@ -1,0 +1,231 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  .cr{font-family:'Inter',sans-serif;background:#0d1b2a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+  .sidebar{background:#0d1b2a;border-right:1px solid rgba(255,255,255,0.08);padding:2rem 1.5rem;display:flex;flex-direction:column;gap:0.5rem;min-width:180px}
+  .logo-block{margin-bottom:1.5rem}
+  .logo-img-wrap{width:48px;height:48px;background:#fff;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .logo-img-wrap img{width:100%;height:100%;object-fit:contain;padding:4px}
+  .logo-name{font-size:13px;font-weight:700;line-height:1.2;color:#fff}
+  .logo-sub{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.4);text-transform:uppercase}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;color:rgba(255,255,255,0.55);cursor:pointer;transition:all 0.2s;text-decoration:none}
+  .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff}
+  .nav-item.active{background:#f5a623;color:#0d1b2a;font-weight:600}
+  .nav-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .layout{display:flex;flex:1}
+  .main{flex:1;overflow:hidden}
+  .hero-row{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+  .hero-left{padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center;background:#fff;color:#0d1b2a}
+  .admissions-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:1px;color:#2e7d32;margin-bottom:1.5rem}
+  .admissions-dot{width:8px;height:8px;border-radius:50%;background:#4caf50}
+  .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:900;line-height:1.05;color:#0d1b2a;margin-bottom:0.8rem}
+  .hero-h1 .accent{background:#f5a623;padding:0 4px;border-radius:3px}
+  .hero-italic{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:#555;margin-bottom:1.2rem}
+  .hero-desc{font-size:13px;line-height:1.7;color:#444;margin-bottom:1.8rem;max-width:380px}
+  .hero-desc strong{color:#0d1b2a}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.5rem}
+  .btn-dark{background:#0d1b2a;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all 0.2s;text-decoration:none}
+  .btn-dark:hover{background:#1a2e42}
+  .btn-outline{background:transparent;color:#0d1b2a;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;border:1.5px solid #ccc;cursor:pointer;transition:all 0.2s;text-decoration:none}
+  .btn-outline:hover{border-color:#0d1b2a}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;padding:5px 12px;border-radius:20px;background:#f5f5f5;color:#333;display:flex;align-items:center;gap:5px}
+  .hero-right{background:#c0410a;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;padding:1.5rem}
+  .hero-bg-text{position:absolute;top:-20px;left:-10px;font-family:'Playfair Display',serif;font-size:clamp(5rem,12vw,9rem);font-weight:900;color:#0d1b2a;opacity:0.55;line-height:0.85;user-select:none;pointer-events:none;letter-spacing:-4px}
+  .hero-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.25);padding:10px 14px;border-radius:8px;max-width:260px;position:relative;z-index:2}
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,0.08)}
+  .stat-box{padding:1.2rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,0.08);background:#fff;color:#0d1b2a}
+  .stat-box:last-child{border-right:none}
+  .stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#0d1b2a}
+  .stat-label{font-size:11px;color:#888;margin-top:2px;letter-spacing:0.5px}
+  .ticker{background:#0d1b2a;border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);padding:0.7rem 0;overflow:hidden;white-space:nowrap}
+  .ticker-inner{display:inline-flex;gap:0;animation:tick 22s linear infinite}
+  .ticker-item{display:inline-flex;align-items:center;gap:10px;padding:0 2rem;font-size:12px;font-weight:500;letter-spacing:1px;color:rgba(255,255,255,0.6);text-transform:uppercase}
+  .ticker-star{color:#f5a623;font-size:10px}
+  @keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .credits-section{padding:2.5rem 2.5rem 0}
+  .section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1.2rem;display:flex;align-items:center;gap:10px}
+  .section-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.08)}
+  .cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+  .credit-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:1.4rem;cursor:pointer;transition:all 0.25s;text-decoration:none;display:block}
+  .credit-card:hover{background:rgba(245,166,35,0.1);border-color:rgba(245,166,35,0.5);transform:translateY(-3px)}
+  .credit-card.featured{border-color:rgba(245,166,35,0.4);background:rgba(245,166,35,0.06)}
+  .cc-logo{width:52px;height:52px;border-radius:10px;margin-bottom:0.9rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cc-logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+  .cc-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px}
+  .cc-role{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.5px}
+  .cc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .badge{font-size:10px;padding:3px 10px;border-radius:20px}
+  .badge-orange{background:rgba(245,166,35,0.2);color:#f5a623;border:1px solid rgba(245,166,35,0.3)}
+  .badge-blue{background:rgba(59,130,246,0.2);color:#93c5fd;border:1px solid rgba(59,130,246,0.3)}
+  .badge-purple{background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid rgba(168,85,247,0.3)}
+  .tools-section{padding:0 2.5rem 2rem}
+  .tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0.8rem}
+  .tool-tile{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1rem 0.8rem;text-align:center;cursor:pointer;transition:all 0.25s;text-decoration:none;display:block}
+  .tool-tile:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);transform:translateY(-2px)}
+  .tool-icon{width:40px;height:40px;border-radius:10px;margin:0 auto 0.6rem;display:flex;align-items:center;justify-content:center}
+  .tool-n{font-size:12px;font-weight:600;color:#fff}
+  .tool-s{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px}
+  .footer-bar{background:#070e17;padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .footer-bar p{font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.5px}
+  .footer-bar a{color:#f5a623;text-decoration:none;font-weight:500}
+  @media(max-width:700px){
+    .layout{flex-direction:column}
+    .sidebar{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);padding:1rem}
+    .hero-row{grid-template-columns:1fr}
+    .hero-right{min-height:180px}
+    .tools-grid{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+
+<div class="cr">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="logo-block">
+        <div class="logo-img-wrap">
+          <img src="/mnt/user-data/uploads/logo_white.JPG" alt="logo" onerror="this.parentElement.innerHTML='🎨'"/>
+        </div>
+        <div class="logo-name">Citadel<br>Chronicle</div>
+        <div class="logo-sub">Art Studio</div>
+      </div>
+      <a class="nav-item active" href="#">
+        <span class="nav-dot" style="background:#f5a623"></span> Credits
+      </a>
+      <a class="nav-item" href="https://anishde.netlify.app" target="_blank">
+        <span class="nav-dot" style="background:#3b82f6"></span> About Dev
+      </a>
+      <a class="nav-item" href="https://claude.ai" target="_blank">
+        <span class="nav-dot" style="background:#d97706"></span> Claude
+      </a>
+      <a class="nav-item" href="https://chatgpt.com" target="_blank">
+        <span class="nav-dot" style="background:#10a37f"></span> ChatGPT
+      </a>
+      <a class="nav-item" href="https://firebase.google.com" target="_blank">
+        <span class="nav-dot" style="background:#ffa000"></span> Firebase
+      </a>
+    </div>
+
+    <div class="main">
+      <div class="hero-row">
+        <div class="hero-left">
+          <div class="admissions-badge">
+            <span class="admissions-dot"></span> Special Credits — 2025
+          </div>
+          <h1 class="hero-h1">Where Every<br>Idea Becomes<br><span class="accent">Art.</span></h1>
+          <p class="hero-italic">Citadel Chronicle Art Studio</p>
+          <p class="hero-desc">
+            Designed &amp; developed by <strong>Anish De</strong> — crafted with powerful AI tools, a sharp eye for design, and a passion for building things that matter.
+          </p>
+          <div class="btn-row">
+            <a href="https://anishde.netlify.app" target="_blank" class="btn-dark">View Portfolio →</a>
+            <a href="https://anishde.netlify.app" target="_blank" class="btn-outline">Contact Dev</a>
+          </div>
+          <div class="tags">
+            <span class="tag">🎨 Art Studio</span>
+            <span class="tag">⚡ AI-Powered</span>
+            <span class="tag">💻 Web Dev</span>
+            <span class="tag">📍 Kolkata</span>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-bg-text">CITA<br>DEL<br>CHR<br>ON</div>
+          <div class="hero-quote">"Every brushstroke is a step toward finding yourself."</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num">1</div><div class="stat-label">Studio Featured</div></div>
+        <div class="stat-box"><div class="stat-num">5+</div><div class="stat-label">Tools Used</div></div>
+        <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Creativity</div></div>
+      </div>
+
+      <div class="ticker">
+        <div class="ticker-inner" id="ticker">
+          <span class="ticker-item"><span class="ticker-star">✦</span> Citadel Chronicle Art Studio</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Designed by Anish De</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Powered by Claude &amp; ChatGPT</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Built with Firebase &amp; VS Code</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Images hosted on ImgBB</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Citadel Chronicle Art Studio</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Designed by Anish De</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Powered by Claude &amp; ChatGPT</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Built with Firebase &amp; VS Code</span>
+          <span class="ticker-item"><span class="ticker-star">✦</span> Images hosted on ImgBB</span>
+        </div>
+      </div>
+
+      <div class="credits-section">
+        <div class="section-label">Special Credit — Studio</div>
+        <div class="cards-row" style="grid-template-columns:1fr 1fr">
+          <a href="https://anishde.netlify.app" target="_blank" class="credit-card featured">
+            <div class="cc-logo" style="background:#fff">
+              <img src="/mnt/user-data/uploads/logo_white.JPG" alt="Citadel Chronicle" onerror="this.parentElement.innerHTML='🎨'"/>
+            </div>
+            <div class="cc-name">Citadel Chronicle Art Studio</div>
+            <div class="cc-role">Featured Studio · Special Credit</div>
+            <div class="cc-badges"><span class="badge badge-orange">Special Credit</span></div>
+          </a>
+          <a href="https://anishde.netlify.app" target="_blank" class="credit-card">
+            <div class="cc-logo" style="background:linear-gradient(135deg,#7c5cbf,#3b82f6)">
+              <span style="font-size:1.5rem;font-weight:900;color:#fff;font-family:serif">AD</span>
+            </div>
+            <div class="cc-name">Anish De</div>
+            <div class="cc-role">anishde.netlify.app</div>
+            <div class="cc-badges">
+              <span class="badge badge-blue">Web Dev</span>
+              <span class="badge badge-purple">UI/UX</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="section-label">Tools &amp; Technologies</div>
+      </div>
+
+      <div class="tools-section">
+        <div class="tools-grid">
+          <a href="https://claude.ai" target="_blank" class="tool-tile">
+            <div class="tool-icon" style="background:rgba(217,119,6,0.2)">
+              <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="14" fill="#d97706"/><text x="16" y="21" text-anchor="middle" font-size="12" fill="white" font-weight="700" font-family="serif">C</text></svg>
+            </div>
+            <div class="tool-n">Claude</div>
+            <div class="tool-s">Anthropic AI</div>
+          </a>
+          <a href="https://chatgpt.com" target="_blank" class="tool-tile">
+            <div class="tool-icon" style="background:rgba(16,163,127,0.2)">
+              <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="14" fill="#10a37f"/><text x="16" y="20" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="sans-serif">GPT</text></svg>
+            </div>
+            <div class="tool-n">ChatGPT</div>
+            <div class="tool-s">OpenAI</div>
+          </a>
+          <a href="https://imgbb.com" target="_blank" class="tool-tile">
+            <div class="tool-icon" style="background:rgba(52,152,219,0.2)">
+              <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="14" fill="#3498db"/><text x="16" y="20" text-anchor="middle" font-size="8" fill="white" font-weight="600">img</text></svg>
+            </div>
+            <div class="tool-n">ImgBB</div>
+            <div class="tool-s">Image Host</div>
+          </a>
+          <a href="https://firebase.google.com" target="_blank" class="tool-tile">
+            <div class="tool-icon" style="background:rgba(255,160,0,0.2)">
+              <svg viewBox="0 0 32 32" width="26" height="26"><polygon points="8,26 16,6 20,15 24,11 28,26" fill="#ffa000"/><polygon points="8,26 16,6 12,15" fill="#ff6f00"/></svg>
+            </div>
+            <div class="tool-n">Firebase</div>
+            <div class="tool-s">Google</div>
+          </a>
+          <a href="https://code.visualstudio.com" target="_blank" class="tool-tile">
+            <div class="tool-icon" style="background:rgba(0,120,215,0.2)">
+              <svg viewBox="0 0 32 32" width="26" height="26"><rect x="4" y="8" width="24" height="16" rx="3" fill="#007acc"/><polyline points="10,16 13,13 13,19" fill="none" stroke="white" stroke-width="1.5"/><line x1="15" y1="16" x2="20" y2="16" stroke="white" stroke-width="1.5"/></svg>
+            </div>
+            <div class="tool-n">VS Code</div>
+            <div class="tool-s">Editor</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p>By <a href="https://anishde.netlify.app" target="_blank">Anish De</a> &nbsp;·&nbsp; Citadel Chronicle Art Studio &nbsp;·&nbsp; 2025</p>
+        <p style="color:rgba(255,255,255,0.2)">Enrolments Open 2025</p>
+      </div>
+    </div>
+  </div>
+</div>

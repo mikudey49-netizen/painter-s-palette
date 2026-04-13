@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Painter's Palette</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin-top:40px;}
+    .vc{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:22px 18px;}
+    .vc .vc-icon{font-size:26px;margin-bottom:10px;}
+    .vc h4{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+    .vc p{font-size:12px;color:var(--ink3);line-height:1.6;}
+    .teacher-block{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;margin-top:48px;}
+    .teacher-photo{background:var(--ink);border-radius:var(--rl);aspect-ratio:.85;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden;}
+    .teacher-photo::after{content:'Tanushree Das — Founder';position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.65);color:#fff;font-family:'Fraunces',serif;font-style:italic;font-size:15px;padding:16px 20px;text-align:center;}
+    .dot-y{position:absolute;width:44px;height:44px;border-radius:50%;top:-10px;right:-10px;background:var(--yellow);}
+    .dot-r{position:absolute;width:40px;height:40px;border-radius:50%;bottom:60px;right:-12px;background:var(--red);}
+    .bio-tag{display:inline-block;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:16px;}
+    .bio-text h2{font-family:'Fraunces',serif;font-size:30px;font-weight:900;color:var(--ink);margin-bottom:14px;}
+    .bio-text p{font-size:14.5px;color:var(--ink2);line-height:1.8;margin-bottom:14px;}
+      /* WAVE ICON ROW */
+.footer-social-wave {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px 0 30px;
+}
+
+.wave-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #fff0dd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.3rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    animation: waveFloat 3s ease-in-out infinite;
+    transition: 0.3s;
+}
+
+.wave-icon:nth-child(2) {
+    animation-delay: 0.3s;
+}
+.wave-icon:nth-child(3) {
+    animation-delay: 0.6s;
+}
+.wave-icon:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+.wave-icon:hover {
+    background: #b8965a;
+    transform: scale(1.12);
+}  
+  @keyframes waveFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nb">
+      <img src="assets/date (1)/1 - Copy.png  " alt="Logo" class="nb-logo">
+      <h1>Painter's<br/>Palette</h1>
+      <p>Art School · Kolkata</p>
+    </div>
+    <a href="index.html"><span class="ni" style="background:#FFF3B0;">🏠</span>Home</a>
+    <a href="about.html" class="active"><span class="ni" style="background:#FFE0CC;">👩‍🎨</span>About Us</a>
+    <a href="programs.html"><span class="ni" style="background:#CCF5E0;">📚</span>Programs</a>
+    <a href="exams.html"><span class="ni" style="background:#CCE8FF;">🏅</span>Examinations</a>
+    <a href="gallery.html"><span class="ni" style="background:#EDD5FF;">🖼️</span>Gallery</a>
+    <a href="testimonials.html"><span class="ni" style="background:#FFD6E5;">💬</span>Testimonials</a>
+    <a href="fees.html"><span class="ni" style="background:#FFF3B0;">💰</span>Fee Structure</a>
+    <a href="admissions.html"><span class="ni" style="background:#FFE0CC;">✏️</span>Admissions</a>
+    <a href="contact.html"><span class="ni" style="background:#CCE8FF;">📍</span>Contact Us</a>
+    <div class="nf">By <strong>Tanushree Das</strong><br/>Enrolments Open 2025</div>
+  </nav>
+
+  <main>
+    <div class="pw fi">
+      <p class="ey">Our Story</p>
+      <h2 style="font-family:'Fraunces',serif;font-size:38px;font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:6px;">Meet Tanushree Das</h2>
+      <div class="bar-left"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+      <div class="teacher-block">
+        <div>
+          <div class="teacher-photo"><div class="teacher-img"><img src="assets/image.png" alt="Teacher Image"/></div><div class="dot-y"></div><div class="dot-r"></div></div>
+        </div>
+        <div class="bio-text">
+          <span class="bio-tag">Founder &amp; Head Teacher</span>
+          <h2>Hi, I'm Tanushree Das</h2>
+          <p>I'm an artist, educator, and the founder of Painter's Palette. I started this school with one belief: <em>art belongs to everyone.</em> Over the years I've guided hundreds of students — from tiny hands at age 5 to creative adults discovering their passion late in life.</p>
+          <p>Every journey has been different. Some children come in shy and unsure; they leave with confidence blazing in their eyes. Some adults felt they'd "missed their chance" — they're now exhibiting work and calling themselves artists.</p>
+          <p>That transformation is why I teach. Not to make perfect painters, but to help each person find their own beautiful creative language.</p>
+          <div class="pull-quote">"Teaching art is not about making perfect painters — it's about helping each person find their own beautiful language."<cite>— Tanushree Das, Founder</cite></div>
+        </div>
+      </div>
+
+      <div class="about-grid" style="margin-top:56px;">
+        <div class="vc"><div class="vc-icon">🌱</div><h4>All Skill Levels</h4><p>Every level has its own dedicated batch with pacing that suits them.</p></div>
+        <div class="vc"><div class="vc-icon">👨‍👩‍👧</div><h4>Age 5 to Adults</h4><p>Curricula crafted specifically for each age group's needs.</p></div>
+        <div class="vc"><div class="vc-icon">🏅</div><h4>Exam Coaching</h4><p>Formal art board exam prep — mock tests, practice &amp; feedback.</p></div>
+        <div class="vc"><div class="vc-icon">💛</div><h4>Personal Attention</h4><p>Small batches mean individual feedback for every student.</p></div>
+        <div class="vc"><div class="vc-icon">🎨</div><h4>6+ Mediums</h4><p>Watercolour, acrylic, charcoal, poster colour &amp; more.</p></div>
+        <div class="vc"><div class="vc-icon">🎉</div><h4>Free Demo Class</h4><p>Try before you commit — every new student gets a free trial.</p></div>
+      </div>
+
+      <div style="margin-top:48px;text-align:center;">
+        <a href="admissions.html"><button class="btn-blk">Start Your Journey →</button></a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="fb-logo">🎨</div>
+          <h2>Painter's Palette</h2>
+          <p>Kolkata's most vibrant art school — nurturing young and adult artists since day one. Founded with love by Tanushree Das.</p>
+          <div class="footer-social">
+            <div class="footer-social-wave">
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/9432485496" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#25D366">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
+    </svg>
+  </a>
+
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/profile.php?id=100054209395183&rdid=6WwrvLZWabqICvET&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Kxg2p2dwc%2F#" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#1877F2">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+    </svg>
+  </a>
+
+
+
+  <!-- Pinterest -->
+  <a href="https://in.pinterest.com/jinasrishti/" target="_blank" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="24"
+         height="24"
+         viewBox="0 0 24 24"
+         fill="#E60023">
+      <path d="M12 2C6.48 2 2 6.48 2 12c0 4.21 2.61 7.81 6.29 9.25-.09-.79-.17-2 .03-2.86.18-.78 1.16-4.97 1.16-4.97s-.3-.61-.3-1.52c0-1.42.82-2.48 1.85-2.48.87 0 1.29.65 1.29 1.43 0 .87-.55 2.17-.84 3.37-.24 1.01.51 1.84 1.5 1.84 1.8 0 3.18-1.9 3.18-4.64 0-2.42-1.74-4.11-4.23-4.11-2.88 0-4.57 2.16-4.57 4.39 0 .87.33 1.8.75 2.31.08.1.09.19.07.3-.08.33-.25 1.01-.29 1.15-.04.18-.14.22-.32.13-1.2-.56-1.95-2.33-1.95-3.75 0-3.05 2.22-5.86 6.4-5.86 3.36 0 5.98 2.39 5.98 5.59 0 3.34-2.1 6.03-5.02 6.03-.98 0-1.91-.51-2.22-1.11l-.6 2.29c-.22.84-.81 1.89-1.21 2.53.91.28 1.87.43 2.87.43 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+    </svg>
+  </a>
+
+  <!-- Maps -->
+  <a href="https://www.google.com/maps/dir/Garia+Sitala+Mandir,+F97H%2B5XF,+Garia+Main+Rd,+Super+Market,+Barhans,+Garia,+Rajpur+Sonarpur,+West+Bengal+700084/Painters+Palette+Art+School,+32,+Anandapally+Ln,+Mahamaya+Tala,+Garia,+Rajpur+Sonarpur,+West+Bengal+700153/" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C8.69 2 6 4.69 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.31-2.69-6-6-6z" fill="#EA4335"/>
+      <circle cx="12" cy="8" r="2.5" fill="white"/>
+    </svg>
+  </a>
+
+</div>
+          </div>
+          <div class="footer-badge">✦ Enrolments Open 2025</div>
+        </div>
+        <div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="programs.html">Programs</a><a href="exams.html">Examinations</a><a href="gallery.html">Gallery</a></div>
+        <div class="footer-col"><h4>More</h4><a href="testimonials.html">Testimonials</a><a href="fees.html">Fee Structure</a><a href="admissions.html">Admissions</a><a href="contact.html">Contact Us</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>📍 Kolkata, West Bengal, India</p><p>🕐 Mon–Sat: 9am – 7pm</p><p>📞 Available on enquiry</p></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Painter's Palette Art School. All rights reserved. Founded by Tanushree Das.</p>
+        <div class="fb-right"><a href="admissions.html">Admissions</a><a href="contact.html">Contact</a></div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

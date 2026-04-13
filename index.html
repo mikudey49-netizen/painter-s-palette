@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painter's Palette — Art School, Kolkata</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ── HERO ── */
+    #home{background:var(--white);}
+    .hero{padding:72px 64px 80px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden;background:var(--white);}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:50px;padding:5px 14px 5px 8px;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:28px;background:var(--white);}
+    .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
+    .hero-h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(36px,4.5vw,58px);line-height:1.05;color:var(--ink);margin-bottom:10px;}
+    .hero-h1 .pop{display:inline-block;background:var(--yellow);padding:0 6px;border-radius:6px;}
+    .hero-italic{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(17px,2vw,24px);color:var(--ink3);margin-bottom:22px;}
+    .hero-desc{font-size:15px;color:var(--ink2);line-height:1.8;max-width:460px;margin-bottom:36px;}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+    .htag{background:var(--bg);border:1.5px solid var(--border);border-radius:50px;padding:6px 16px;font-size:12.5px;font-weight:600;color:var(--ink2);}
+    .hero-right{position:relative;}
+    .blob-y{position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:var(--yellow);border-radius:50%;z-index:-1;}
+    .blob-r{position:absolute;bottom:40px;left:-16px;width:50px;height:50px;background:var(--red);border-radius:50%;z-index:-1;}
+    .hero-card-main{background:var(--ink);width:810px;height:600px;var(--rl);padding:0;aspect-ratio:.9;display:flex;align-items:center;justify-content:center;font-size:90px;position:relative;overflow:hidden;}
+    .hc-stripe{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.7));display:flex;align-items:flex-end;padding:20px;}
+    .hc-stripe p{font-family:'Fraunces',serif;font-style:italic;color:#fff;font-size:15px;line-height:1.4;}
+    .hero-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+    .hstat{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 12px;text-align:center;}
+    .hstat-n{font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--ink);}
+    .hstat-l{font-size:10.5px;color:var(--ink3);margin-top:2px;letter-spacing:.3px;}
+
+    /* ── MARQUEE ── */
+    .marquee-strip{background:var(--ink);padding:14px 0;overflow:hidden;white-space:nowrap;}
+    .marquee-inner{display:inline-flex;gap:0;animation:marquee 20s linear infinite;}
+    .marquee-inner span{font-size:13px;font-weight:700;color:#fff;letter-spacing:.5px;padding:0 28px;}
+    .marquee-inner span.dot-sep{color:var(--yellow);font-size:18px;padding:0;}
+    @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+    /* ── STATS BAND ── */
+    .stats-band{background:var(--yellow);padding:56px 64px;}
+    .stats-band-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:860px;margin:0 auto;text-align:center;}
+    .sb-n{font-family:'Fraunces',serif;font-size:44px;font-weight:900;color:var(--ink);line-height:1;}
+    .sb-l{font-size:13px;font-weight:600;color:var(--ink2);margin-top:6px;letter-spacing:.3px;}
+
+    /* ── WHY US ── */
+    .why-section{padding:80px 64px;background:var(--white);}
+    .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:900px;margin:0 auto;}
+    .why-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--rl);padding:30px 24px;transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden;}
+    .why-card:hover{transform:translateY(-5px);box-shadow:var(--shl);}
+    .why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+    .wc1::before{background:var(--red);}
+    .wc2::before{background:var(--yellow);}
+    .wc3::before{background:var(--blue);}
+    .wc4::before{background:var(--green);}
+    .wc5::before{background:var(--purple);}
+    .wc6::before{background:var(--pink);}
+    .why-icon{font-size:32px;margin-bottom:14px;}
+    .why-card h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:7px;}
+    .why-card p{font-size:13px;color:var(--ink3);line-height:1.65;}
+
+    /* ── AGE GROUPS ── */
+    .age-section{padding:80px 64px;background:var(--bg);}
+    .age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:0 auto;}
+    .age-card{border-radius:var(--rl);padding:32px 20px 26px;text-align:center;border:1.5px solid var(--border);transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden;}
+    .age-card:hover{transform:translateY(-6px);box-shadow:var(--shl);}
+    .age-em{font-size:40px;margin-bottom:14px;}
+    .age-card h3{font-family:'Fraunces',serif;font-size:17px;font-weight:900;color:var(--ink);margin-bottom:5px;}
+    .age-card .age-range{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-bottom:10px;}
+    .age-card p{font-size:12.5px;color:var(--ink2);line-height:1.6;}
+    .age-badge{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 14px;border-radius:20px;}
+
+    /* ── TEACHER ── */
+    .teacher-section{padding:80px 64px;background:var(--white);}
+    .teacher-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center;max-width:900px;margin:0 auto;}
+    .teacher-img{background:var(--ink);border-radius:var(--rl);aspect-ratio:.85;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden;}
+    .teacher-img::after{content:'Tanushree Das — Founder';position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.65);color:#fff;font-family:'Fraunces',serif;font-style:italic;font-size:15px;padding:16px 20px;text-align:center;}
+    .tc-dot{position:absolute;width:44px;height:44px;border-radius:50%;}
+    .td1{top:-10px;right:-10px;background:var(--yellow);}
+    .td2{bottom:60px;right:-12px;background:var(--red);}
+    .teacher-text .atag{display:inline-block;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:16px;}
+    .teacher-text h2{font-family:'Fraunces',serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:14px;line-height:1.2;}
+    .teacher-text p{font-size:14.5px;color:var(--ink2);line-height:1.8;margin-bottom:14px;}
+
+    /* ── MEDIUMS ── */
+    .mediums-section{padding:72px 64px;background:var(--bg);}
+    .mediums-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:900px;margin:0 auto;}
+    .med-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:22px 16px;text-align:center;transition:transform .2s;}
+    .med-card:hover{transform:translateY(-4px);box-shadow:var(--sh);}
+    .med-em{font-size:30px;margin-bottom:10px;}
+    .med-card h4{font-size:13px;font-weight:700;color:var(--ink);}
+
+    /* ── EXAM STRIP ── */
+    .exam-strip{padding:72px 64px;background:var(--ink);}
+    .exam-strip-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+    .es-left h2{font-family:'Fraunces',serif;font-size:32px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:14px;}
+    .es-left p{font-size:14.5px;color:rgba(255,255,255,.65);line-height:1.75;margin-bottom:24px;}
+    .es-left button{background:var(--yellow);color:var(--ink);padding:13px 28px;border-radius:50px;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:transform .15s;}
+    .es-left button:hover{transform:translateY(-2px);}
+    .es-right{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .esr-card{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:var(--r);padding:20px 18px;}
+    .esr-card .eicon{font-size:24px;margin-bottom:8px;}
+    .esr-card h4{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:4px;}
+    .esr-card p{font-size:12px;color:rgba(255,255,255,.5);line-height:1.5;}
+
+    /* ── TESTIMONIALS SLICE ── */
+    .testi-section{padding:80px 64px;background:var(--white);}
+    .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:0 auto;}
+    .testi-cta{text-align:center;margin-top:32px;}
+
+    /* ── CTA BANNER ── */
+    .cta-banner{padding:80px 64px;background:linear-gradient(135deg,#FFF3B0 0%,#FFE0CC 50%,#FFD6E5 100%);border-top:1.5px solid var(--border);}
+    .cta-banner-inner{max-width:700px;margin:0 auto;text-align:center;}
+    .cta-banner h2{font-family:'Fraunces',serif;font-size:36px;font-weight:900;color:var(--ink);line-height:1.15;margin-bottom:14px;}
+    .cta-banner p{font-size:15px;color:var(--ink2);line-height:1.75;margin-bottom:32px;}
+    .cta-banner-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+    .cta-pill{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;}
+    .cta-pill span{background:var(--white);border:1.5px solid var(--border);border-radius:50px;padding:6px 16px;font-size:12.5px;font-weight:600;color:var(--ink2);}
+  
+  /* WAVE ICON ROW */
+.footer-social-wave {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px 0 30px;
+}
+
+.wave-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #fff0dd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.3rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    animation: waveFloat 3s ease-in-out infinite;
+    transition: 0.3s;
+}
+
+.wave-icon:nth-child(2) {
+    animation-delay: 0.3s;
+}
+.wave-icon:nth-child(3) {
+    animation-delay: 0.6s;
+}
+.wave-icon:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+.wave-icon:hover {
+    background: #b8965a;
+    transform: scale(1.12);
+}  
+  @keyframes waveFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nb">
+      <img src="assets/date (1)/1 - Copy.png" alt="Logo" class="nb-logo">
+      <h1>Painter's<br/>Palette</h1>
+      <p>Art School · Kolkata</p>
+    </div>
+    <a href="index.html" class="active"><span class="ni" style="background:#FFF3B0;">🏠</span>Home</a>
+    <a href="about.html"><span class="ni" style="background:#FFE0CC;">👩‍🎨</span>About Us</a>
+    <a href="programs.html"><span class="ni" style="background:#CCF5E0;">📚</span>Programs</a>
+    <a href="exams.html"><span class="ni" style="background:#CCE8FF;">🏅</span>Examinations</a>
+    <a href="gallery.html"><span class="ni" style="background:#EDD5FF;">🖼️</span>Gallery</a>
+    <a href="testimonials.html"><span class="ni" style="background:#FFD6E5;">💬</span>Testimonials</a>
+    <a href="fees.html"><span class="ni" style="background:#FFF3B0;">💰</span>Fee Structure</a>
+    <a href="admissions.html"><span class="ni" style="background:#FFE0CC;">✏️</span>Admissions</a>
+    <a href="contact.html"><span class="ni" style="background:#CCE8FF;">📍</span>Contact Us</a> 
+    <div class="nf">By <strong>Tanushree Das</strong><br/>Enrolments Open 2025</div>
+  </nav>
+
+  <main> 
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="fi">
+        <div class="hero-eyebrow"><span class="dot"></span>Admissions Open — 2025</div>
+        <h1 class="hero-h1">Where Every<br/>Child Becomes<br/>an <span class="pop">Artist.</span></h1>
+        <p class="hero-italic">Painter's Palette Art School, Kolkata</p>
+        <p class="hero-desc">Founded &amp; led by <strong>Tanushree Das</strong> — Kolkata's most vibrant art school welcoming students from age <strong>5</strong> through adulthood. Structured programs, formal examinations, and a studio where creativity truly thrives every single day.</p>
+        <div class="hero-btns">
+          <a href="admissions.html"><button class="btn-blk">Apply for Admission</button></a>
+          <a href="programs.html"><button class="btn-out">Explore Programs →</button></a>
+        </div>
+        <div class="hero-tags">
+          <span class="htag">🌈 Ages 5 to Adults</span>
+          <span class="htag">🎓 Art Exams</span>
+          <span class="htag">🖌️ All Mediums</span>
+          <span class="htag">📍 Kolkata</span>
+        </div>
+      </div>
+      <div class="hero-right fi" style="animation-delay:.1s">
+        <div class="blob-y"></div><div class="blob-r"></div>
+        <div class="hero-card-main"><div class="teacher-img"><img src="assets/date (1)/2 - Copy.png" alt="Teacher Image"/></div><div class="hc-stripe"><p>"Every brushstroke is a step toward finding yourself."</p></div></div>
+        <div class="hero-stat-row">
+          <div class="hstat"><div class="hstat-n">500+</div><div class="hstat-l">Students</div></div>
+          <div class="hstat"><div class="hstat-n">Age 5+</div><div class="hstat-l">Welcome</div></div>
+          <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">Skill Levels</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+      <div class="marquee-inner">
+        <span>Watercolour Painting</span><span class="dot-sep">✦</span>
+        <span>Sketch &amp; Drawing</span><span class="dot-sep">✦</span>
+        <span>Acrylic Art</span><span class="dot-sep">✦</span>
+        <span>Charcoal &amp; Pencil</span><span class="dot-sep">✦</span>
+        <span>Poster Colour</span><span class="dot-sep">✦</span>
+        <span>Mixed Media</span><span class="dot-sep">✦</span>
+        <span>Art Examinations</span><span class="dot-sep">✦</span>
+        <span>Ages 5 to Adult</span><span class="dot-sep">✦</span>
+        <span>Beginner to Advanced</span><span class="dot-sep">✦</span>
+        <span>Watercolour Painting</span><span class="dot-sep">✦</span>
+        <span>Sketch &amp; Drawing</span><span class="dot-sep">✦</span>
+        <span>Acrylic Art</span><span class="dot-sep">✦</span>
+        <span>Charcoal &amp; Pencil</span><span class="dot-sep">✦</span>
+        <span>Poster Colour</span><span class="dot-sep">✦</span>
+        <span>Mixed Media</span><span class="dot-sep">✦</span>
+        <span>Art Examinations</span><span class="dot-sep">✦</span>
+        <span>Ages 5 to Adult</span><span class="dot-sep">✦</span>
+        <span>Beginner to Advanced</span><span class="dot-sep">✦</span>
+      </div>
+    </div>
+
+    <!-- STATS BAND -->
+    <div class="stats-band fi">
+      <div class="stats-band-inner">
+        <div><div class="sb-n">500+</div><div class="sb-l">Students Trained</div></div>
+        <div><div class="sb-n">5+</div><div class="sb-l">Years Old Welcome</div></div>
+        <div><div class="sb-n">6+</div><div class="sb-l">Art Mediums Taught</div></div>
+        <div><div class="sb-n">100%</div><div class="sb-l">Love for Art</div></div>
+      </div>
+    </div>
+
+    <!-- WHY US -->
+    <div class="why-section">
+      <div class="section-header">
+        <p class="ey">Why Choose Us</p>
+        <h2 class="pt">What Makes Painter's Palette Special</h2>
+        <div class="bar" style="margin-top:12px;"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      </div>
+      <div class="why-grid fi">
+        <div class="why-card wc1"><div class="why-icon"><div><img src="assets/assets/image.png" alt="Icon 1"/></div></div><h4>All Skill Levels Welcome</h4><p>Absolute beginners to advanced artists — every level has its own dedicated batch with appropriate pacing and curriculum.</p></div>
+        <div class="why-card wc2"><div class="why-icon"><div><img src="assets/assets/image.png" alt="Icon 2"/></div></div><h4>Every Age Group</h4><p>Specially crafted lessons for ages 5 through adulthood — child-friendly, teen-focused, and adult-oriented programs side by side.</p></div>
+        <div class="why-card wc3"><div class="why-icon"><div><img src="assets/assets/image.png" alt="Icon 3"/></div></div><h4>Formal Exam Coaching</h4><p>Dedicated batches for drawing grade and painting certification exams — mock tests, practice papers, personal feedback.</p></div>
+        <div class="why-card wc4"><div class="why-icon"><div><img src="assets/assets/image.png" alt="Icon 4"/></div></div><h4>Personal Attention</h4><p>Small batch sizes mean every student gets individual time with Tanushree Ma'am — never lost in the crowd.</p></div>
+        <div class="why-card wc5"><div class="why-icon"><div><img src="assets/assets/image.png" alt="Icon 5"/></div></div><h4>6+ Art Mediums</h4><p>Watercolour, acrylic, charcoal, poster colour, mixed media &amp; more — students explore a wide range of artistic expression.</p></div>
+        <div class="why-card wc6"><div class="why-icon"><div><img src="assets/assets/image.png" alt="Icon 6"/></div></div><h4>Free Demo Class</h4><p>Every new student gets a complimentary trial session — experience the studio and meet the teacher before committing.</p></div>
+      </div>
+    </div>
+
+    <!-- AGE GROUPS -->
+    <div class="age-section">
+      <div class="section-header">
+        <p class="ey">Programs at a Glance</p>
+        <h2 class="pt">A Batch for Every Age</h2>
+        <div class="bar" style="margin-top:12px;"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      </div>
+      <div class="age-grid fi">
+        <div class="age-card" style="background:#FFF9D6;"><div class="age-em">🌈</div><h3>Little Brushes</h3><div class="age-range">Ages 5 – 8</div><p>Colour, play, imagination &amp; first art experiences in a joyful environment.</p><span class="age-badge" style="background:#FFF3B0;color:#7A5C00;">Beginner</span></div>
+        <div class="age-card" style="background:#FFF0E6;"><div class="age-em">🎭</div><h3>Young Artists</h3><div class="age-range">Ages 9 – 12</div><p>Technique-building with still life, portraits &amp; watercolour exploration.</p><span class="age-badge" style="background:#FFE0CC;color:#8B4513;">Beginner–Mid</span></div>
+        <div class="age-card" style="background:#E6F3FF;"><div class="age-em">🖌️</div><h3>Teen Studio</h3><div class="age-range">Ages 13 – 17</div><p>Personal style, acrylics, charcoal, abstract art &amp; portfolio building.</p><span class="age-badge" style="background:#CCE8FF;color:#1A5276;">Intermediate+</span></div>
+        <div class="age-card" style="background:#F3EEFF;"><div class="age-em">🎨</div><h3>Adult Workshop</h3><div class="age-range">18 &amp; Above</div><p>Flexible timings, weekend batches &amp; all mediums for the adult creative.</p><span class="age-badge" style="background:#EDD5FF;color:#5B2C6F;">All Levels</span></div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a href="programs.html"><button class="btn-blk">View All Programs →</button></a>
+      </div>
+    </div>
+
+    <!-- TEACHER -->
+    <div class="teacher-section">
+      <div class="teacher-inner fi">
+        <div>
+          <div class="teacher-img"><img src="assets/image.png" alt="Teacher Image"/></div>
+          <div class="tc-dot td1"></div>
+          <div class="tc-dot td2"></div>
+        </div>
+        <div class="teacher-text">
+          <span class="atag">Meet Your Teacher</span>
+          <h2>Hi, I'm Tanushree Das</h2>
+          <p>I started Painter's Palette with one belief — <em>art belongs to everyone.</em> Whether you're five years old and holding a crayon for the first time, or an adult who always wanted to paint but never had the chance, you have a home here.</p>
+          <p>Over the years I've guided hundreds of students — shy beginners who became confident artists, children who discovered their love for colour, adults who found their creative voice later in life.</p>
+          <div class="pull-quote">"Teaching art is not about making perfect painters — it's about helping each person find their own beautiful language."<cite>— Tanushree Das, Founder</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIUMS -->
+    <div class="mediums-section">
+      <div class="section-header">
+        <p class="ey">What We Teach</p>
+        <h2 class="pt">Art Mediums We Cover</h2>
+        <div class="bar" style="margin-top:12px;"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      </div>
+      <div class="mediums-grid fi">
+        <div class="med-card"><div class="med-em">💧</div><h4>Watercolour</h4></div>
+        <div class="med-card"><div class="med-em">✏️</div><h4>Pencil Sketching</h4></div>
+        <div class="med-card"><div class="med-em">🖌️</div><h4>Acrylic Painting</h4></div>
+        <div class="med-card"><div class="med-em">🎨</div><h4>Poster Colour</h4></div>
+        <div class="med-card"><div class="med-em">🖊️</div><h4>Charcoal &amp; Ink</h4></div>
+        <div class="med-card"><div class="med-em">🧩</div><h4>Mixed Media</h4></div>
+        <div class="med-card"><div class="med-em">🖍️</div><h4>Oil Pastels</h4></div>
+        <div class="med-card"><div class="med-em">📐</div><h4>Design &amp; Craft</h4></div>
+        <div class="med-card"><div class="med-em">🖌️</div><h4>Oil Painting</h4></div>
+        <div class="med-card"><div class="med-em">🏗️</div><h4>Architecture</h4></div>
+      </div>
+    </div>
+
+    <!-- EXAM STRIP -->
+    <div class="exam-strip">
+      <div class="exam-strip-inner fi">
+        <div class="es-left">
+          <h2>We Prepare Students for Formal Art Examinations</h2>
+          <p>From Drawing Grade certificates to full Art Diplomas — Tanushree Ma'am provides structured coaching, mock tests, and personalised feedback to help every student achieve their best result.</p>
+          <a href="exams.html"><button>Learn About Examinations →</button></a>
+        </div>
+        <div class="es-right">
+          <div class="esr-card"><div class="eicon">📋</div><h4>Drawing Grades</h4><p>Elementary to higher level certification</p></div>
+          <div class="esr-card"><div class="eicon">🖼️</div><h4>Painting Cert.</h4><p>Watercolour, poster &amp; oil painting</p></div>
+          <div class="esr-card"><div class="eicon">🏆</div><h4>Art Diploma</h4><p>Recognised diploma programme</p></div>
+          <div class="esr-card"><div class="eicon">👦</div><h4>Junior Awards</h4><p>Encouragement exams for ages 5–12</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS SLICE -->
+    <div class="testi-section">
+      <div class="section-header">
+        <p class="ey">Kind Words</p>
+        <h2 class="pt">What Our Students Say</h2>
+        <div class="bar" style="margin-top:12px;"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      </div>
+      <div class="testi-row fi">
+        <div class="tc2"><div class="tc-st">★★★★★</div><p class="tc-q">"My daughter has blossomed. Tanushree Ma'am draws out the best in every child."</p><div class="tc-a"><div class="tc-av" style="background:#FFF3B0;">P</div><div><h5>Priya Sharma</h5><p>Parent · Age 9</p></div></div></div>
+        <div class="tc2"><div class="tc-st">★★★★★</div><p class="tc-q">"I joined as an adult with zero experience. I now exhibit my work at local events!"</p><div class="tc-a"><div class="tc-av" style="background:#CCE8FF;">A</div><div><h5>Ananya Roy</h5><p>Adult Student</p></div></div></div>
+        <div class="tc2"><div class="tc-st">★★★★★</div><p class="tc-q">"My son cleared his Drawing Grade exam with distinction! Amazing coaching."</p><div class="tc-a"><div class="tc-av" style="background:#CCF5E0;">S</div><div><h5>Suresh Ghosh</h5><p>Parent · Age 14</p></div></div></div>
+      </div>
+      <div class="testi-cta">
+        <a href="testimonials.html"><button class="btn-out">Read All Testimonials →</button></a>
+      </div>
+    </div>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner">
+      <div class="cta-banner-inner fi">
+        <h2>Ready to Start Your Artistic Journey?</h2>
+        <p>Join hundreds of students who have discovered the joy of art at Painter's Palette. Enrolments are open now — book your free demo class today and meet Tanushree Ma'am in person!</p>
+        <div class="cta-banner-btns">
+          <a href="admissions.html"><button class="btn-blk">Apply for Admission</button></a>
+          <a href="contact.html"><button class="btn-out">Contact Us</button></a>
+        </div>
+        <div class="cta-pill">
+          <span>🎉 Free Demo Class</span>
+          <span>📍 Kolkata</span>
+          <span>🌈 All Ages</span>
+          <span>✅ Enrolments Open</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="fb-logo">🎨</div>
+          <h2>Painter's Palette</h2>
+          <p>Kolkata's most vibrant art school — nurturing young and adult artists since day one. Founded with love by Tanushree Das.</p>
+          <div class="footer-social">
+            
+
+<div class="footer-social-wave">
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/9432485496" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#25D366">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
+    </svg>
+  </a>
+
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/profile.php?id=100054209395183&rdid=6WwrvLZWabqICvET&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Kxg2p2dwc%2F#" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#1877F2">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+    </svg>
+  </a>
+
+
+
+  <!-- Pinterest -->
+  <a href="https://in.pinterest.com/jinasrishti/" target="_blank" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="24"
+         height="24"
+         viewBox="0 0 24 24"
+         fill="#E60023">
+      <path d="M12 2C6.48 2 2 6.48 2 12c0 4.21 2.61 7.81 6.29 9.25-.09-.79-.17-2 .03-2.86.18-.78 1.16-4.97 1.16-4.97s-.3-.61-.3-1.52c0-1.42.82-2.48 1.85-2.48.87 0 1.29.65 1.29 1.43 0 .87-.55 2.17-.84 3.37-.24 1.01.51 1.84 1.5 1.84 1.8 0 3.18-1.9 3.18-4.64 0-2.42-1.74-4.11-4.23-4.11-2.88 0-4.57 2.16-4.57 4.39 0 .87.33 1.8.75 2.31.08.1.09.19.07.3-.08.33-.25 1.01-.29 1.15-.04.18-.14.22-.32.13-1.2-.56-1.95-2.33-1.95-3.75 0-3.05 2.22-5.86 6.4-5.86 3.36 0 5.98 2.39 5.98 5.59 0 3.34-2.1 6.03-5.02 6.03-.98 0-1.91-.51-2.22-1.11l-.6 2.29c-.22.84-.81 1.89-1.21 2.53.91.28 1.87.43 2.87.43 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+    </svg>
+  </a>
+
+  <!-- Maps -->
+  <a href="https://www.google.com/maps/dir/Garia+Sitala+Mandir,+F97H%2B5XF,+Garia+Main+Rd,+Super+Market,+Barhans,+Garia,+Rajpur+Sonarpur,+West+Bengal+700084/Painters+Palette+Art+School,+32,+Anandapally+Ln,+Mahamaya+Tala,+Garia,+Rajpur+Sonarpur,+West+Bengal+700153/" class="wave-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C8.69 2 6 4.69 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.31-2.69-6-6-6z" fill="#EA4335"/>
+      <circle cx="12" cy="8" r="2.5" fill="white"/>
+    </svg>
+  </a>
+
+</div>
+
+          </div>
+          <div class="footer-badge">✦ Enrolments Open 2025</div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="programs.html">Programs</a>
+          <a href="exams.html">Examinations</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>More</h4>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="fees.html">Fee Structure</a>
+          <a href="admissions.html">Admissions</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📍 Kolkata, West Bengal, India</p>
+          <p>🕐 Mon–Sat: 9am – 7pm</p>
+          <p>📞 Available on enquiry</p>
+          <p>📧 Via Admissions form</p>
+        </div>
+        <div class="footer-logo">
+      
+          <p>Build By <img src="assets/date (1)/citadellogo.png" alt="Citadel Logo" style="height: 100%; vertical-align: middle;"> </p>  
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Painter's Palette Art School. All rights reserved. Founded by Tanushree Das.</p>
+        <div class="fb-right">
+          <a href="admissions.html">Admissions</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

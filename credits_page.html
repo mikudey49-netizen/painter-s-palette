@@ -1,0 +1,347 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body, .credits-root { background: transparent; }
+  .credits-root {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 3rem 1.5rem 4rem;
+    background: linear-gradient(135deg, #1a0533 0%, #0d1b4b 35%, #0a2e1a 70%, #1a0533 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .stars {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { 0%{opacity:0.2} 100%{opacity:0.9} }
+  .hero {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.4);
+    color: #ffd700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+  .hero h1 span { color: #ffd700; }
+  .hero p {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    margin: 1.5rem auto;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .section-title::before, .section-title::after {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: rgba(255,255,255,0.2);
+    vertical-align: middle;
+    margin: 0 12px;
+  }
+  .studio-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,215,0,0.25);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .studio-card:hover {
+    background: rgba(255,215,0,0.1);
+    border-color: rgba(255,215,0,0.6);
+    transform: translateY(-4px);
+  }
+  .studio-logo-wrap {
+    width: 120px; height: 120px;
+    margin: 0 auto 1.2rem;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(255,215,0,0.3);
+  }
+  .studio-logo-wrap img {
+    width: 100%; height: 100%; object-fit: contain; padding: 8px;
+  }
+  .studio-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .studio-sub {
+    font-size: 12px;
+    color: #ffd700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .dev-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(120,180,255,0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 380px;
+    margin: 0 auto 3rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dev-card:hover {
+    background: rgba(120,180,255,0.1);
+    border-color: rgba(120,180,255,0.6);
+    transform: translateY(-4px);
+  }
+  .dev-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c5cbf, #3b82f6);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    border: 3px solid rgba(120,180,255,0.4);
+  }
+  .dev-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .dev-roles {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px;
+  }
+  .dev-role {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .role-web { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+  .role-ui { background: rgba(168,85,247,0.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.3); }
+  .dev-link {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+  }
+  .tool-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+  .tool-card:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.3);
+    transform: translateY(-3px);
+  }
+  .tool-logo {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    margin: 0 auto 0.7rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    overflow: hidden;
+  }
+  .tool-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .tool-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+  .tool-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+  .footer .heart { color: #ff6b8a; }
+  .sparkle {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 6s infinite ease-in-out;
+  }
+  @keyframes float {
+    0%,100%{transform:translateY(0) scale(1);opacity:0.6}
+    50%{transform:translateY(-20px) scale(1.5);opacity:1}
+  }
+</style>
+
+<div class="credits-root" id="root">
+  <div class="stars" id="stars"></div>
+
+  <div class="hero">
+    <div class="hero-badge">✦ Special Credits ✦</div>
+    <h1>Made with <span>passion</span><br>& creativity</h1>
+    <div class="divider"></div>
+    <p>The people, tools & platforms that made this possible</p>
+  </div>
+
+  <div class="section-title">The Studio</div>
+  <div class="studio-card" onclick="openLink('https://anishde.netlify.app')">
+    <div class="studio-logo-wrap">
+      <img src="/mnt/user-data/uploads/logo_white.JPG" alt="Citadel Chronicle Art Studio" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>🎨</span>'"/>
+    </div>
+    <div class="studio-name">Citadel Chronicle Art Studio</div>
+    <div class="studio-sub">Special Credit ✦</div>
+  </div>
+
+  <div class="section-title">Web Developer & UI/UX Designer</div>
+  <div class="dev-card" onclick="openLink('https://anishde.netlify.app')">
+    <div class="dev-avatar">AD</div>
+    <div class="dev-name">Anish De</div>
+    <div class="dev-roles">
+      <span class="dev-role role-web">Web Dev</span>
+      <span class="dev-role role-ui">UI/UX Design</span>
+    </div>
+    <div class="dev-link">anishde.netlify.app ↗</div>
+  </div>
+
+  <div class="section-title">Tools & Technologies</div>
+  <div class="tools-grid">
+    <a class="tool-card" href="https://claude.ai" target="_blank">
+      <div class="tool-logo" style="background: rgba(255,140,60,0.15);">
+        <svg viewBox="0 0 40 40" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="#d97706" opacity="0.9"/>
+          <text x="20" y="26" text-anchor="middle" font-size="14" fill="white" font-weight="700" font-family="serif">C</text>
+        </svg>
+      </div>
+      <div class="tool-name">Claude</div>
+      <div class="tool-desc">Anthropic AI</div>
+    </a>
+    <a class="tool-card" href="https://chatgpt.com" target="_blank">
+      <div class="tool-logo" style="background: rgba(16,163,127,0.15);">
+        <svg viewBox="0 0 40 40" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="#10a37f" opacity="0.9"/>
+          <text x="20" y="25" text-anchor="middle" font-size="10" fill="white" font-weight="600" font-family="sans-serif">GPT</text>
+        </svg>
+      </div>
+      <div class="tool-name">ChatGPT</div>
+      <div class="tool-desc">OpenAI</div>
+    </a>
+    <a class="tool-card" href="https://imgbb.com" target="_blank">
+      <div class="tool-logo" style="background: rgba(52,152,219,0.15);">
+        <svg viewBox="0 0 40 40" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="#3498db" opacity="0.9"/>
+          <text x="20" y="25" text-anchor="middle" font-size="10" fill="white" font-weight="600" font-family="sans-serif">img</text>
+        </svg>
+      </div>
+      <div class="tool-name">ImgBB</div>
+      <div class="tool-desc">Image Hosting</div>
+    </a>
+    <a class="tool-card" href="https://firebase.google.com" target="_blank">
+      <div class="tool-logo" style="background: rgba(255,160,0,0.15);">
+        <svg viewBox="0 0 40 40" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="12,30 20,8 24,18 28,14 32,30" fill="#ffa000" opacity="0.9"/>
+          <polygon points="12,30 20,8 16,18" fill="#ff6f00" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="tool-name">Firebase</div>
+      <div class="tool-desc">Google Backend</div>
+    </a>
+    <a class="tool-card" href="https://code.visualstudio.com" target="_blank">
+      <div class="tool-logo" style="background: rgba(0,120,215,0.15);">
+        <svg viewBox="0 0 40 40" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="28" height="20" rx="3" fill="#007acc" opacity="0.9"/>
+          <polyline points="14,20 18,16 18,24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="20" y1="20" x2="26" y2="20" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="tool-name">VS Code</div>
+      <div class="tool-desc">Code Editor</div>
+    </a>
+  </div>
+
+  <div class="footer">
+    <p>Built with <span class="heart">♥</span> by Anish De &nbsp;·&nbsp; Citadel Chronicle Art Studio &nbsp;·&nbsp; 2025</p>
+  </div>
+</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for(let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = Math.random()*3+'s';
+    s.style.animationDuration = (2+Math.random()*3)+'s';
+    s.style.width = s.style.height = (Math.random()>0.7?3:2)+'px';
+    starsEl.appendChild(s);
+  }
+  const colors = ['#ff6b8a','#ffd700','#7c5cbf','#3b82f6','#10a37f'];
+  for(let i = 0; i < 8; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.style.background = colors[i%colors.length];
+    sp.style.left = (10+Math.random()*80)+'%';
+    sp.style.top = (10+Math.random()*80)+'%';
+    sp.style.animationDelay = Math.random()*6+'s';
+    sp.style.opacity = 0.4;
+    document.getElementById('root').appendChild(sp);
+  }
+</script>

@@ -1,0 +1,246 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff}
+.pg{font-family:'Inter',sans-serif;background:#fff;min-height:100vh}
+
+/* HERO */
+.hero{background:#fff;padding:3.5rem 2rem 2rem;text-align:center;border-bottom:3px solid #111;position:relative;overflow:hidden}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#111;color:#FFD600;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:4px;margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;color:#111;line-height:1.0;margin-bottom:0.5rem}
+.hero h1 .y{color:#FFD600;-webkit-text-stroke:2px #111}
+.hero h1 .r{color:#E8001D;-webkit-text-stroke:1px #111}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;color:#555;font-size:1.1rem;margin-bottom:1.5rem}
+.hero-desc{max-width:520px;margin:0 auto 2rem;font-size:13.5px;line-height:1.8;color:#444}
+.hero-desc strong{color:#111;font-weight:700}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.hbtn-blk{background:#111;color:#FFD600;padding:12px 28px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:0.5px;text-decoration:none;border:2px solid #111;transition:all 0.2s}
+.hbtn-blk:hover{background:#FFD600;color:#111}
+.hbtn-out{background:#fff;color:#111;padding:12px 28px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;border:2px solid #111;transition:all 0.2s}
+.hbtn-out:hover{background:#E8001D;color:#fff;border-color:#E8001D}
+.hero-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.htag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:4px;border:1.5px solid #111}
+.htag-y{background:#FFD600;color:#111}
+.htag-r{background:#E8001D;color:#fff}
+.htag-b{background:#111;color:#fff}
+.htag-w{background:#fff;color:#111}
+
+/* TICKER */
+.ticker{background:#FFD600;border-top:2.5px solid #111;border-bottom:2.5px solid #111;padding:0.7rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:tick 20s linear infinite}
+.ti{display:inline-flex;align-items:center;gap:10px;padding:0 2rem;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#111}
+.ts{color:#E8001D;font-size:14px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2.5px solid #111}
+.sb{padding:1.5rem;text-align:center;border-right:2.5px solid #111}
+.sb:last-child{border-right:none}
+.sb:nth-child(1){background:#E8001D}
+.sb:nth-child(2){background:#FFD600}
+.sb:nth-child(3){background:#111}
+.sn{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900}
+.sb:nth-child(1) .sn{color:#fff}
+.sb:nth-child(2) .sn{color:#111}
+.sb:nth-child(3) .sn{color:#FFD600}
+.sl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.sb:nth-child(1) .sl{color:rgba(255,255,255,0.75)}
+.sb:nth-child(2) .sl{color:rgba(17,17,17,0.6)}
+.sb:nth-child(3) .sl{color:rgba(255,214,0,0.6)}
+
+/* SECTION LABEL */
+.sec{padding:2.5rem 2rem 0}
+.slbl{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#111;margin-bottom:1.5rem}
+.slbl::before{content:'';width:30px;height:3px;background:#E8001D;border-radius:2px}
+.slbl::after{content:'';flex:1;height:1.5px;background:#111;opacity:0.1}
+
+/* STUDIO + DEV CARDS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.ccard{border:2.5px solid #111;border-radius:16px;padding:1.8rem 1.5rem;text-align:center;cursor:pointer;transition:all 0.22s;text-decoration:none;display:block;background:#fff}
+.ccard:hover{transform:translateY(-4px)}
+.ccard.cc-studio:hover{background:#FFD600;border-color:#111}
+.ccard.cc-dev:hover{background:#E8001D}
+.ccard.cc-dev:hover .cc-name,.ccard.cc-dev:hover .cc-role,.ccard.cc-dev:hover .dev-link{color:#fff}
+.cc-logo-w{width:64px;height:64px;border-radius:12px;margin:0 auto 1rem;background:#fff;border:2px solid #111;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cc-logo-w img{width:100%;height:100%;object-fit:contain;padding:6px}
+.dev-av{width:64px;height:64px;border-radius:50%;margin:0 auto 1rem;background:linear-gradient(135deg,#7c5cbf,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;color:#fff;border:2.5px solid #111}
+.cc-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#111;margin-bottom:4px}
+.cc-role{font-size:11px;color:#777;letter-spacing:0.5px;margin-bottom:8px}
+.dev-link{font-size:11px;color:#E8001D;font-weight:600}
+.badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.bdg{font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;border:1.5px solid #111}
+.bdg-y{background:#FFD600;color:#111}
+.bdg-r{background:#E8001D;color:#fff}
+.bdg-b{background:#111;color:#fff}
+
+/* TOOLS */
+.tools-sec{padding:0 2rem 2.5rem}
+.tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0.75rem}
+.ttile{border:2.5px solid #111;border-radius:14px;padding:1.2rem 0.8rem;text-align:center;cursor:pointer;transition:all 0.22s;text-decoration:none;display:block;background:#fff;position:relative;overflow:hidden}
+.ttile::after{content:'↗';position:absolute;top:8px;right:10px;font-size:10px;color:#aaa;font-weight:700}
+.ttile:nth-child(1):hover{background:#FFD600;border-color:#111}
+.ttile:nth-child(2):hover{background:#E8001D;border-color:#111}
+.ttile:nth-child(2):hover .tn,.ttile:nth-child(2):hover .ts2{color:#fff}
+.ttile:nth-child(3):hover{background:#111}
+.ttile:nth-child(3):hover .tn,.ttile:nth-child(3):hover .ts2{color:#fff}
+.ttile:nth-child(4):hover{background:#FFD600}
+.ttile:nth-child(5):hover{background:#E8001D}
+.ttile:nth-child(5):hover .tn,.ttile:nth-child(5):hover .ts2{color:#fff}
+.ttile:hover{transform:translateY(-4px)}
+.t-icon{width: 40px;height:40px;border-radius:10px;margin:0 auto 0.7rem;display:flex;align-items:center;justify-content:center;border:1.5px solid #111}
+.tn{font-size:12px;font-weight:700;color:#111;margin-bottom:2px}
+.ts2{font-size:10px;color:#777}
+
+/* FOOTER */
+.footer{background:#111;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:3px solid #FFD600}
+.footer p{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.5px}
+.footer a{color:#FFD600;text-decoration:none;font-weight:700}
+.footer a:hover{color:#E8001D}
+.f-badge{background:#FFD600;color:#111;font-size:10px;font-weight:800;padding:4px 12px;border-radius:4px;letter-spacing:1px}
+
+@media(max-width:600px){
+  .two-col{grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:1fr}
+  .sb{border-right:none;border-bottom:2.5px solid #111}
+}
+</style>
+
+<div class="pg">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">✦ Special Credits — 2025 ✦</div>
+    <h1>Made with <span class="y">Passion</span><br>&amp; <span class="r">Creativity.</span></h1>
+    <p class="hero-sub">Citadel Chronicle Art Studio</p>
+    <p class="hero-desc">Designed &amp; developed by <strong>Anish De</strong> — built with cutting-edge AI tools, sharp UI/UX instincts, and a love for making things that look and feel incredible.</p>
+    <div class="hero-btns">
+      <a href="https://anishde.netlify.app" target="_blank" class="hbtn-blk">View Portfolio →</a>
+      <a href="https://anishde.netlify.app" target="_blank" class="hbtn-out">Contact Dev</a>
+    </div>
+    <div class="hero-tags">
+      <span class="htag htag-y">🎨 Art Studio</span>
+      <span class="htag htag-r">⚡ AI-Powered</span>
+      <span class="htag htag-b">💻 Web Dev</span>
+      <span class="htag htag-w">📍 Kolkata</span>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ti"><span class="ts">★</span>Citadel Chronicle Art Studio</span>
+      <span class="ti"><span class="ts">★</span>Designed by Anish De</span>
+      <span class="ti"><span class="ts">★</span>Powered by Claude &amp; ChatGPT</span>
+      <span class="ti"><span class="ts">★</span>Built on Firebase &amp; VS Code</span>
+      <span class="ti"><span class="ts">★</span>Images via ImgBB</span>
+      <span class="ti"><span class="ts">★</span>Citadel Chronicle Art Studio</span>
+      <span class="ti"><span class="ts">★</span>Designed by Anish De</span>
+      <span class="ti"><span class="ts">★</span>Powered by Claude &amp; ChatGPT</span>
+      <span class="ti"><span class="ts">★</span>Built on Firebase &amp; VS Code</span>
+      <span class="ti"><span class="ts">★</span>Images via ImgBB</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="sb"><div class="sn">1</div><div class="sl">Studio Featured</div></div>
+    <div class="sb"><div class="sn">5+</div><div class="sl">Tools Used</div></div>
+    <div class="sb"><div class="sn">∞</div><div class="sl">Creativity</div></div>
+  </div>
+
+  <!-- STUDIO + DEV -->
+  <div class="sec">
+    <div class="slbl">The Studio &amp; Creator</div>
+    <div class="two-col">
+      <a href="https://anishde.netlify.app" target="_blank" class="ccard cc-studio">
+        <div class="cc-logo-w">
+          <img src="/mnt/user-data/uploads/logo_white.JPG" alt="Citadel" onerror="this.parentElement.innerHTML='🎨'"/>
+        </div>
+        <div class="cc-name">Citadel Chronicle Art Studio</div>
+        <div class="cc-role">Featured Studio</div>
+        <div class="badges"><span class="bdg bdg-y">✦ Special Credit</span></div>
+      </a>
+      <a href="https://anishde.netlify.app" target="_blank" class="ccard cc-dev">
+        <div class="dev-av">AD</div>
+        <div class="cc-name">Anish De</div>
+        <div class="cc-role">anishde.netlify.app ↗</div>
+        <div class="badges">
+          <span class="bdg bdg-b">Web Dev</span>
+          <span class="bdg bdg-r">UI/UX</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="sec" style="padding-bottom:0">
+    <div class="slbl">Tools &amp; Technologies</div>
+  </div>
+  <div class="tools-sec" style="padding-top:0">
+    <div class="tools-grid">
+
+      <a href="https://claude.ai" target="_blank" class="ttile" onclick="window.open('https://claude.ai','_blank');return false;">
+        <div class="t-icon" style="background:#FFF3C4">
+          <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="13" fill="#d97706"/><text x="16" y="21" text-anchor="middle" font-size="13" fill="white" font-weight="900" font-family="Georgia,serif">C</text></svg>
+        </div>
+        <div class="tn">Claude</div>
+        <div class="ts2">Anthropic AI</div>
+      </a>
+
+      <a href="https://chatgpt.com" target="_blank" class="ttile" onclick="window.open('https://chatgpt.com','_blank');return false;">
+        <div class="t-icon" style="background:#d4f5ec">
+          <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="13" fill="#10a37f"/><text x="16" y="20" text-anchor="middle" font-size="8" fill="white" font-weight="700" font-family="sans-serif">GPT</text></svg>
+        </div>
+        <div class="tn">ChatGPT</div>
+        <div class="ts2">OpenAI</div>
+      </a>
+
+      <a href="https://imgbb.com" target="_blank" class="ttile" onclick="window.open('https://imgbb.com','_blank');return false;">
+        <div class="t-icon" style="background:#dbeafe">
+          <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="13" fill="#3b82f6"/><text x="16" y="20" text-anchor="middle" font-size="7.5" fill="white" font-weight="700">img</text></svg>
+        </div>
+        <div class="tn">ImgBB</div>
+        <div class="ts2">Image Host</div>
+      </a>
+
+      <a href="https://firebase.google.com" target="_blank" class="ttile" onclick="window.open('https://firebase.google.com','_blank');return false;">
+        <div class="t-icon" style="background:#fff3c4">
+          <svg viewBox="0 0 32 32" width="28" height="28"><polygon points="7,26 16,5 20,15 24,10 28,26" fill="#ffa000"/><polygon points="7,26 16,5 12,15" fill="#ff6f00"/></svg>
+        </div>
+        <div class="tn">Firebase</div>
+        <div class="ts2">Google</div>
+      </a>
+
+      <a href="https://code.visualstudio.com" target="_blank" class="ttile" onclick="window.open('https://code.visualstudio.com','_blank');return false;">
+        <div class="t-icon" style="background:#dbeafe">
+          <svg viewBox="0 0 32 32" width="28" height="28"><rect x="4" y="7" width="24" height="18" rx="3" fill="#007acc"/><polyline points="9,16 13,12 13,20" fill="none" stroke="white" stroke-width="1.8"/><line x1="15" y1="16" x2="21" y2="16" stroke="white" stroke-width="1.8"/></svg>
+        </div>
+        <div class="tn">VS Code</div>
+        <div class="ts2">Editor</div>
+      </a>
+
+      
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>By <a href="https://anishde.netlify.app" target="_blank">Anish De</a> &nbsp;·&nbsp; Citadel Chronicle Art Studio &nbsp;·&nbsp; 2025</p>
+    <span class="f-badge">ENROLMENTS OPEN 2025</span>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('a[href]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var href=this.getAttribute('href');
+    if(href&&href.startsWith('http')){
+      e.preventDefault();
+      e.stopPropagation();
+      window.open(href,'_blank');
+    }
+  });
+});
+</script>

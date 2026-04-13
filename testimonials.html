@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Testimonials — Painter's Palette</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ── Testimonials grid ── */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Featured quote banner ── */
+    .featured-quote {
+      background: var(--ink);
+      border-radius: var(--rl);
+      padding: 36px 40px;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+    .featured-quote p {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .featured-quote cite {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── Review cards ── */
+    .review-card {
+      background: #fff;
+      border: 0.5px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: box-shadow .2s;
+    }
+    .review-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
+    .card-stars { display: flex; gap: 2px; }
+    .s-on  { color: #d4900a; font-size: 15px; }
+    .s-off { color: #ddd;    font-size: 15px; }
+    .card-quote {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #1a1a1a;
+      font-style: italic;
+      flex: 1;
+    }
+    .card-footer {
+      border-top: 0.5px solid rgba(0,0,0,0.08);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .card-meta h5 { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 1px; }
+    .card-meta p  { font-size: 11px; color: #888; line-height: 1.4; margin: 0; }
+
+    /* ── Delete button on card hover ── */
+    .del-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: #fff;
+      border: 0.5px solid rgba(0,0,0,0.12);
+      border-radius: 50%;
+      width: 24px; height: 24px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity .15s, background .15s;
+    }
+    .review-card:hover .del-btn { opacity: 1; }
+    .del-btn:hover { background: #fff0f0; border-color: #ffc5c5; }
+    .del-btn svg { width: 10px; height: 10px; stroke: #888; }
+    .del-btn:hover svg { stroke: #c0392b; }
+
+    /* ── Add review button ── */
+    .add-review-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--ink); color: #fff;
+      border: none; padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      transition: opacity .15s;
+      letter-spacing: .3px;
+    }
+    .add-review-btn:hover { opacity: .8; }
+
+    /* ── Top bar ── */
+    .reviews-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .reviews-topbar .section-tag {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: .8px; text-transform: uppercase;
+      color: #888;
+    }
+
+    /* ── Skeleton loader ── */
+    .skeleton-card {
+      background: #fff;
+      border: 0.5px solid rgba(0,0,0,0.08);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .skel {
+      background: linear-gradient(90deg,#f0f0f0 25%,#e4e4e4 50%,#f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 4px;
+    }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ── Blur dimmer ── */
+    .page-dimmer {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.5);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .page-dimmer.open { display: block; }
+
+    /* ── Modal wrapper ── */
+    .modal-wrap {
+      position: fixed; inset: 0; z-index: 201;
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-wrap.open { display: flex; }
+
+    /* ── Modal card ── */
+    .review-modal {
+      background: #ffffff;
+      border-radius: 16px; padding: 2rem;
+      width: min(100%, 460px); max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,.22), 0 4px 16px rgba(0,0,0,.12);
+    }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+    .modal-hdr h3 { font-size: 18px; font-weight: 700; color: #1a1a1a; line-height: 1.3; }
+    .modal-hdr p  { font-size: 12px; color: #888; margin-top: 4px; }
+    .modal-close {
+      background: #f5f5f5; border: none;
+      width: 30px; height: 30px; border-radius: 50%;
+      cursor: pointer; color: #555; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-left: 12px; line-height: 1;
+      transition: background .15s;
+    }
+    .modal-close:hover { background: #e8e8e8; }
+
+    /* ── Form fields ── */
+    .mfield { margin-bottom: 1.1rem; }
+    .mfield label { display: block; font-size: 12px; font-weight: 700; color: #666; margin-bottom: 5px; }
+    .mfield .opt  { font-size: 10px; font-weight: 400; color: #aaa; margin-left: 3px; }
+    .mfield input,
+    .mfield textarea {
+      width: 100%; border: 1px solid #e0e0e0; border-radius: 8px;
+      padding: 9px 13px; font-size: 14px; font-family: inherit;
+      color: #1a1a1a; background: #fff; resize: vertical;
+      transition: border-color .15s; box-sizing: border-box;
+    }
+    .mfield textarea { min-height: 95px; line-height: 1.55; }
+    .mfield input:focus,
+    .mfield textarea:focus { outline: none; border-color: #999; }
+
+    /* ── Star picker ── */
+    .star-row { display: flex; gap: 5px; margin-top: 4px; }
+    .sb {
+      background: none; border: none; cursor: pointer;
+      font-size: 28px; color: #ddd; padding: 0; line-height: 1;
+      transition: transform .1s, color .1s;
+    }
+    .sb.lit   { color: #d4900a; }
+    .sb:hover { transform: scale(1.2); }
+
+    .char-ct { font-size: 11px; color: #bbb; text-align: right; margin-top: 3px; }
+    .modal-divider { height: 1px; background: #f0f0f0; margin: 1.25rem 0; }
+
+    /* ── Submit button ── */
+    .post-btn {
+      width: 100%; background: #1a1a1a; color: #fff;
+      border: none; padding: 12px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: opacity .15s; margin-top: .35rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .post-btn:hover    { opacity: .8; }
+    .post-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Passcode / confirm delete overlay ── */
+    .confirm-overlay {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+    }
+    .confirm-overlay.open { display: flex; }
+    .confirm-box {
+      background: #fff; border-radius: 16px;
+      padding: 2rem 1.75rem; width: min(90%, 340px);
+      text-align: center;
+      box-shadow: 0 16px 48px rgba(0,0,0,.2);
+    }
+    .confirm-box h4   { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+    .confirm-box .sub { font-size: 12px; color: #888; margin-bottom: 1.25rem; line-height: 1.5; }
+    .confirm-box input {
+      width: 100%; border: 1px solid #e0e0e0; border-radius: 8px;
+      padding: 9px 13px; font-size: 14px; font-family: inherit;
+      color: #1a1a1a; background: #fff; box-sizing: border-box;
+      margin-bottom: 6px; text-align: center; letter-spacing: 1px;
+      transition: border-color .15s;
+    }
+    .confirm-box input:focus { outline: none; border-color: #999; }
+    .passcode-error { font-size: 11px; color: #c0392b; margin-bottom: 1rem; min-height: 16px; }
+    .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+    .btn-cancel {
+      background: #f5f5f5; border: none;
+      padding: 9px 22px; border-radius: 8px;
+      font-size: 13px; cursor: pointer; color: #333; font-weight: 600;
+    }
+    .btn-cancel:hover { background: #ebebeb; }
+    .btn-del-confirm {
+      background: #fff0f0; border: 1px solid #ffc5c5; color: #c0392b;
+      padding: 9px 22px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-del-confirm:hover { background: #ffe0e0; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #1a1a1a; color: #fff;
+      padding: 10px 24px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      z-index: 999; opacity: 0; transition: opacity .25s;
+      pointer-events: none; white-space: nowrap;
+    }
+    .toast.show  { opacity: 1; }
+    .toast.error { background: #c0392b; }
+
+    /* ── Empty state ── */
+    .reviews-empty {
+      text-align: center; padding: 2.5rem 1rem;
+      color: #999; font-size: 14px; grid-column: 1 / -1;
+    }
+
+    /* ── Footer wave icons ── */
+    .footer-social-wave {
+      display: flex; justify-content: center;
+      gap: 25px; padding: 20px 0 30px;
+    }
+    .wave-icon {
+      width: 55px; height: 55px; border-radius: 50%;
+      background: #fff0dd;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1.3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      animation: waveFloat 3s ease-in-out infinite;
+      transition: 0.3s;
+    }
+    .wave-icon:nth-child(2) { animation-delay: 0.3s; }
+    .wave-icon:nth-child(3) { animation-delay: 0.6s; }
+    .wave-icon:nth-child(4) { animation-delay: 0.9s; }
+    .wave-icon:hover { background: #b8965a; transform: scale(1.12); }
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nb">
+      <img src="assets/date (1)/1 - Copy.png  " alt="Logo" class="nb-logo">
+      <h1>Painter's<br/>Palette</h1>
+      <p>Art School · Kolkata</p>
+    </div>
+    <a href="index.html"><span class="ni" style="background:#FFF3B0;">🏠</span>Home</a>
+    <a href="about.html"><span class="ni" style="background:#FFE0CC;">👩‍🎨</span>About Us</a>
+    <a href="programs.html"><span class="ni" style="background:#CCF5E0;">📚</span>Programs</a>
+    <a href="exams.html"><span class="ni" style="background:#CCE8FF;">🏅</span>Examinations</a>
+    <a href="gallery.html"><span class="ni" style="background:#EDD5FF;">🖼️</span>Gallery</a>
+    <a href="testimonials.html" class="active"><span class="ni" style="background:#FFD6E5;">💬</span>Testimonials</a>
+    <a href="fees.html"><span class="ni" style="background:#FFF3B0;">💰</span>Fee Structure</a>
+    <a href="admissions.html"><span class="ni" style="background:#FFE0CC;">✏️</span>Admissions</a>
+    <a href="contact.html"><span class="ni" style="background:#CCE8FF;">📍</span>Contact Us</a>
+    <div class="nf">By <strong>Tanushree Das</strong><br/>Enrolments Open 2025</div>
+  </nav>
+
+  <main>
+    <div class="pw fi">
+      <p class="ey">Kind Words</p>
+      <h2 style="font-family:'Fraunces',serif;font-size:38px;font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:6px;">Testimonials</h2>
+      <div class="bar-left"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+      <div class="featured-quote">
+        <p>"Every child who walks through these doors leaves with more confidence, more colour, and more of themselves."</p>
+        <cite>— Tanushree Das, Founder</cite>
+      </div>
+
+      <div class="reviews-topbar">
+        <span class="section-tag">All reviews</span>
+        <button class="add-review-btn" onclick="openForm()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+            <path d="M7 1a6 6 0 100 12A6 6 0 007 1zm.6 3.4a.6.6 0 00-1.2 0V6.4H4.6a.6.6 0 000 1.2H6.4V9.6a.6.6 0 001.2 0V7.6H9.6a.6.6 0 000-1.2H7.6V4.4z"/>
+          </svg>
+          Add your review
+        </button>
+      </div>
+
+      <!-- Cards grid — skeletons shown while Firebase loads -->
+      <div class="testi-grid" id="reviewsGrid">
+        <div class="skeleton-card">
+          <div class="skel" style="height:14px;width:80px;"></div>
+          <div class="skel" style="height:12px;width:100%;"></div>
+          <div class="skel" style="height:12px;width:80%;"></div>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <div class="skel" style="width:34px;height:34px;border-radius:50%;flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="skel" style="height:12px;width:60%;margin-bottom:5px;"></div>
+              <div class="skel" style="height:10px;width:45%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skel" style="height:14px;width:80px;"></div>
+          <div class="skel" style="height:12px;width:100%;"></div>
+          <div class="skel" style="height:12px;width:70%;"></div>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <div class="skel" style="width:34px;height:34px;border-radius:50%;flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="skel" style="height:12px;width:65%;margin-bottom:5px;"></div>
+              <div class="skel" style="height:10px;width:40%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skel" style="height:14px;width:80px;"></div>
+          <div class="skel" style="height:12px;width:100%;"></div>
+          <div class="skel" style="height:12px;width:90%;"></div>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <div class="skel" style="width:34px;height:34px;border-radius:50%;flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="skel" style="height:12px;width:55%;margin-bottom:5px;"></div>
+              <div class="skel" style="height:10px;width:50%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:48px;text-align:center;">
+        <a href="admissions.html"><button class="btn-blk">Join Our Happy Students →</button></a>
+      </div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="fb-logo">🎨</div>
+          <h2>Painter's Palette</h2>
+          <p>Kolkata's most vibrant art school — nurturing young and adult artists since day one.</p>
+          <div class="footer-social-wave">
+            <a href="https://wa.me/9432485496" class="wave-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#25D366">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100054209395183" class="wave-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#1877F2">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="https://in.pinterest.com/jinasrishti/" target="_blank" class="wave-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#E60023">
+                <path d="M12 2C6.48 2 2 6.48 2 12c0 4.21 2.61 7.81 6.29 9.25-.09-.79-.17-2 .03-2.86.18-.78 1.16-4.97 1.16-4.97s-.3-.61-.3-1.52c0-1.42.82-2.48 1.85-2.48.87 0 1.29.65 1.29 1.43 0 .87-.55 2.17-.84 3.37-.24 1.01.51 1.84 1.5 1.84 1.8 0 3.18-1.9 3.18-4.64 0-2.42-1.74-4.11-4.23-4.11-2.88 0-4.57 2.16-4.57 4.39 0 .87.33 1.8.75 2.31.08.1.09.19.07.3-.08.33-.25 1.01-.29 1.15-.04.18-.14.22-.32.13-1.2-.56-1.95-2.33-1.95-3.75 0-3.05 2.22-5.86 6.4-5.86 3.36 0 5.98 2.39 5.98 5.59 0 3.34-2.1 6.03-5.02 6.03-.98 0-1.91-.51-2.22-1.11l-.6 2.29c-.22.84-.81 1.89-1.21 2.53.91.28 1.87.43 2.87.43 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+              </svg>
+            </a>
+            <a href="https://www.google.com/maps/dir/Garia+Sitala+Mandir,+F97H%2B5XF,+Garia+Main+Rd,+Super+Market,+Barhans,+Garia,+Rajpur+Sonarpur,+West+Bengal+700084/Painters+Palette+Art+School,+32,+Anandapally+Ln,+Mahamaya+Tala,+Garia,+Rajpur+Sonarpur,+West+Bengal+700153/" class="wave-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C8.69 2 6 4.69 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.31-2.69-6-6-6z" fill="#EA4335"/>
+                <circle cx="12" cy="8" r="2.5" fill="white"/>
+              </svg>
+            </a>
+          </div>
+          <div class="footer-badge">✦ Enrolments Open 2025</div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="programs.html">Programs</a>
+          <a href="exams.html">Examinations</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>More</h4>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="fees.html">Fee Structure</a>
+          <a href="admissions.html">Admissions</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📍 Kolkata, West Bengal, India</p>
+          <p>🕐 Mon–Sat: 9am – 7pm</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Painter's Palette Art School. All rights reserved.</p>
+        <div class="fb-right">
+          <a href="admissions.html">Admissions</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ── BLUR DIMMER ── -->
+  <div class="page-dimmer" id="dimmer" onclick="closeForm()"></div>
+
+  <!-- ── ADD REVIEW MODAL ── -->
+  <div class="modal-wrap" id="modalWrap">
+    <div class="review-modal" onclick="event.stopPropagation()">
+      <div class="modal-hdr">
+        <div>
+          <h3>Share your experience</h3>
+          <p>Your kind words help other families find us</p>
+        </div>
+        <button class="modal-close" onclick="closeForm()">&#215;</button>
+      </div>
+      <div class="mfield">
+        <label>Parent's name <span class="opt">optional</span></label>
+        <input id="fParent" type="text" placeholder="e.g. Priya Sharma">
+      </div>
+      <div class="mfield">
+        <label>Student's name <span class="opt">optional</span></label>
+        <input id="fStudent" type="text" placeholder="e.g. Riya, Age 10">
+      </div>
+      <div class="mfield">
+        <label>Your rating</label>
+        <div class="star-row" id="starRow">
+          <button class="sb" data-v="1" onclick="setR(1)">&#9733;</button>
+          <button class="sb" data-v="2" onclick="setR(2)">&#9733;</button>
+          <button class="sb" data-v="3" onclick="setR(3)">&#9733;</button>
+          <button class="sb" data-v="4" onclick="setR(4)">&#9733;</button>
+          <button class="sb" data-v="5" onclick="setR(5)">&#9733;</button>
+        </div>
+      </div>
+      <div class="modal-divider"></div>
+      <div class="mfield">
+        <label>Your review <span style="color:#e74c3c">*</span></label>
+        <textarea id="fText" maxlength="400"
+          placeholder="Tell us about your experience at Painter's Palette..."
+          oninput="document.getElementById('cc').textContent=this.value.length"></textarea>
+        <div class="char-ct"><span id="cc">0</span> / 400</div>
+      </div>
+      <button class="post-btn" id="postBtn" onclick="submitReview()">
+        <span id="postLabel">Post review</span>
+        <div class="spinner" id="postSpinner"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── PASSCODE + CONFIRM DELETE OVERLAY ── -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <h4>Enter passcode to delete</h4>
+      <p class="sub">This review will be permanently removed.<br>This action cannot be undone.</p>
+      <input type="password" id="passcodeInput" placeholder="Enter passcode"
+        onkeydown="if(event.key==='Enter') doDelete()"
+        oninput="document.getElementById('passcodeError').textContent=''">
+      <div class="passcode-error" id="passcodeError"></div>
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeConfirm()">Cancel</button>
+        <button class="btn-del-confirm" onclick="doDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ── FIREBASE ── -->
+  <script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    deleteDoc,
+    doc,
+    query,
+    orderBy,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+  /* ─── config ─── */
+  const app = initializeApp({
+    apiKey: "AIzaSyCLtS3C_-bFteRIeK-TLOFU_0v3wDxnVmA",
+    authDomain: "painter-s-palette.firebaseapp.com",
+    projectId: "painter-s-palette",
+    storageBucket: "painter-s-palette.firebasestorage.app",
+    messagingSenderId: "26836332631",
+    appId: "1:26836332631:web:8dae6f4f0fc9f3dd947312",
+    measurementId: "G-11Z198V4S2"
+  });
+
+  const db = getFirestore(app);
+  const COL = "testimonials";
+  const PASSCODE = "painter's palette";
+
+  const PALETTES = [
+    ['#FFF3B0','#7a6200'],
+    ['#CCF5E0','#085041'],
+    ['#FFD6E5','#72243E'],
+    ['#CCE8FF','#0C447C'],
+    ['#EEEDFE','#3C3489'],
+    ['#FAECE7','#712B13']
+  ];
+
+  let pendingDeleteId = null;
+  let rating = 0;
+
+  function initials(n) {
+    return n ? n.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2) : '?';
+  }
+
+  function starsHTML(n) {
+    return Array.from({ length: 5 }, (_, i) =>
+      `<span class="${i < n ? 's-on' : 's-off'}">&#9733;</span>`
+    ).join('');
+  }
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError ? ' error' : '');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function renderCards(reviews) {
+    const grid = document.getElementById('reviewsGrid');
+
+    if (!reviews.length) {
+      grid.innerHTML = '<div class="reviews-empty">No reviews yet — be the first!</div>';
+      return;
+    }
+
+    const X = `<svg viewBox="0 0 10 10" fill="none" stroke-width="1.8" stroke-linecap="round">
+      <line x1="2" y1="2" x2="8" y2="8"/>
+      <line x1="8" y1="2" x2="2" y2="8"/>
+    </svg>`;
+
+    grid.innerHTML = reviews.map(r => {
+      const av = initials(r.parent || 'A');
+      const name = r.parent || 'Anonymous';
+      const sub = r.student ? 'Student: ' + r.student : '';
+
+      return `
+        <div class="review-card" id="card-${r.id}">
+          <button class="del-btn" onclick="window.__askDelete('${r.id}')" title="Delete">${X}</button>
+          <div class="card-stars">${starsHTML(r.rating)}</div>
+          <p class="card-quote">"${r.text}"</p>
+          <div class="card-footer">
+            <div class="card-avatar" style="background:${r.bg};color:${r.col}">${av}</div>
+            <div class="card-meta">
+              <h5>${name}</h5>
+              <p>${sub ? sub + '<br>' : ''}${r.ts}</p>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function loadReviews() {
+    try {
+      const snap = await getDocs(
+        query(collection(db, COL), orderBy("createdAt", "desc"))
+      );
+
+      const reviews = snap.docs.map(d => ({
+        id: d.id,
+        ...d.data()
+      }));
+
+      renderCards(reviews);
+    } catch (e) {
+      console.error("LOAD ERROR:", e);
+      document.getElementById('reviewsGrid').innerHTML =
+        '<div class="reviews-empty">Could not load reviews. Please refresh.</div>';
+    }
+  }
+
+  window.openForm = () => {
+    document.getElementById('dimmer').classList.add('open');
+    document.getElementById('modalWrap').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeForm = () => {
+    document.getElementById('dimmer').classList.remove('open');
+    document.getElementById('modalWrap').classList.remove('open');
+    document.body.style.overflow = '';
+
+    ['fParent', 'fStudent', 'fText'].forEach(id =>
+      document.getElementById(id).value = ''
+    );
+
+    document.getElementById('cc').textContent = '0';
+    rating = 0;
+    syncStars();
+  };
+
+  window.setR = v => {
+    rating = v;
+    syncStars();
+  };
+
+  function syncStars() {
+    document.querySelectorAll('.sb').forEach(b =>
+      b.classList.toggle('lit', parseInt(b.dataset.v) <= rating)
+    );
+  }
+
+  window.submitReview = async () => {
+    const text = document.getElementById('fText').value.trim();
+
+    if (!text) {
+      showToast('Please write your review first.', true);
+      return;
+    }
+
+    if (!rating) {
+      showToast('Please select a star rating.', true);
+      return;
+    }
+
+    const parent = document.getElementById('fParent').value.trim();
+    const student = document.getElementById('fStudent').value.trim();
+
+    const now = new Date();
+    const ts = now.toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }) + ' · ' + now.toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    const c = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+
+    const btn = document.getElementById('postBtn');
+    const label = document.getElementById('postLabel');
+    const spinner = document.getElementById('postSpinner');
+
+    btn.disabled = true;
+    label.textContent = 'Posting…';
+    spinner.style.display = 'block';
+
+    try {
+      await addDoc(collection(db, COL), {
+        parent: parent || null,
+        student: student || null,
+        text,
+        rating,
+        ts,
+        bg: c[0],
+        col: c[1],
+        createdAt: serverTimestamp()
+      });
+
+      await loadReviews();
+      closeForm();
+      showToast('Your review has been posted!');
+    } catch (e) {
+      console.error("POST ERROR:", e);
+      showToast('Failed to post. Check Firestore rules.', true);
+    } finally {
+      btn.disabled = false;
+      label.textContent = 'Post review';
+      spinner.style.display = 'none';
+    }
+  };
+
+  window.__askDelete = id => {
+    pendingDeleteId = id;
+    document.getElementById('passcodeInput').value = '';
+    document.getElementById('passcodeError').textContent = '';
+    document.getElementById('confirmOverlay').classList.add('open');
+  };
+
+  window.closeConfirm = () => {
+    pendingDeleteId = null;
+    document.getElementById('confirmOverlay').classList.remove('open');
+  };
+
+  window.doDelete = async () => {
+    const entered = document.getElementById('passcodeInput').value.trim().toLowerCase();
+
+    if (entered !== PASSCODE) {
+      document.getElementById('passcodeError').textContent = 'Incorrect passcode.';
+      return;
+    }
+
+    try {
+      await deleteDoc(doc(db, COL, pendingDeleteId));
+      closeConfirm();
+      await loadReviews();
+      showToast('Review deleted.');
+    } catch (e) {
+      console.error("DELETE ERROR:", e);
+      showToast('Delete failed.', true);
+    }
+  };
+
+  loadReviews();
+</script>
+</body>
+</html>

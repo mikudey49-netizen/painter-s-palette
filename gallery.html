@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — Painter's Palette</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1a2e;
+      --ink2:   #4a4a6a;
+      --ink3:   #8888aa;
+      --bg:     #fafaf8;
+      --border: #e0ddd6;
+      --r:      12px;
+      --rl:     20px;
+      --shl:    0 8px 32px rgba(0,0,0,.12);
+    }
+
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--ink); display: flex; min-height: 100vh; }
+
+    /* ── Nav ── */
+    nav { width: 220px; min-height: 100vh; background: #fff; border-right: 1.5px solid var(--border); padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+    .nb { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 20px; }
+    .nb-logo { width: 60px; height: 60px; margin-bottom: 10px; object-fit: contain; }
+    .nb h1 { font-size: 17px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .nb p  { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+    nav a  { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-size: 13.5px; color: var(--ink2); font-weight: 500; transition: background .15s; }
+    nav a:hover, nav a.active { background: #f0eeff; color: var(--ink); }
+    .ni { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .nf { margin-top: auto; font-size: 11.5px; color: var(--ink3); line-height: 1.6; padding-top: 16px; border-top: 1px solid var(--border); }
+
+    /* ── Main ── */
+    main { flex: 1; padding: 40px 48px; overflow-y: auto; }
+    .pw  { max-width: 860px; }
+    .ey  { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9b8ec4; margin-bottom: 8px; }
+    .fi  { animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+    .bar-left { display: flex; gap: 5px; margin: 10px 0 16px; }
+    .b1,.b2,.b3 { height: 4px; border-radius: 99px; }
+    .b1 { width: 32px; background: #9b8ec4; }
+    .b2 { width: 18px; background: #f4b8d1; }
+    .b3 { width: 10px; background: #ffd6a5; }
+
+    /* ── Card Stack ── */
+    .stack-section { display: flex; gap: 48px; align-items: center; margin-bottom: 40px; flex-wrap: wrap; }
+    .stack-wrapper { top:100px; bottom:100px; width: 1000px; height: 500px; flex-shrink: 0; position: relative; perspective: 700px; }
+    .s-card {
+      position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+      cursor: grab; user-select: none; will-change: transform;
+      transform-origin: 90% 90%;
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15); touch-action: none;
+    }
+    .s-card:active { cursor: grabbing; }
+    .s-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+    .s-card-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.6));
+      color: #fff; font-size: 13px; font-weight: 600;
+      padding: 32px 14px 13px; pointer-events: none;
+    }
+
+    /* ── Featured Showcase ── */
+    .featured-showcase {
+      display: flex; align-items: center; gap: 40px;
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 24px; padding: 30px; margin: 30px 0 50px;
+      box-shadow: var(--shl); flex-wrap: wrap;
+    }
+    .featured-image-wrap {
+      width: 280px; height: 280px; border-radius: 50%; overflow: hidden;
+      flex-shrink: 0; border: 8px solid #f3f0ff;
+      box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    }
+    .featured-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .featured-content { flex: 1; min-width: 280px; }
+    .featured-tag { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #9b8ec4; font-weight: 700; margin-bottom: 10px; }
+    .featured-content h3 { font-size: 32px; font-family: Georgia, serif; margin-bottom: 12px; }
+    .featured-content p { font-size: 15px; color: var(--ink2); line-height: 1.7; margin-bottom: 18px; }
+    #featuredBtn { padding: 12px 22px; border: none; border-radius: 12px; background: #1a1a2e; color: #fff; cursor: pointer; font-weight: 600; font-size: 14px; transition: background .2s; }
+    #featuredBtn:hover { background: #9b8ec4; }
+
+    /* ── Gallery Grid ── */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 32px; margin-top: 100px; }
+    .gallery-cell {
+      border-radius: var(--r); overflow: hidden; border: 1.5px solid var(--border);
+      transition: transform .2s, box-shadow .2s; cursor: pointer; position: relative;
+    }
+    .gallery-cell:hover { transform: scale(1.02); box-shadow: var(--shl); }
+    .gallery-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gc-wide { grid-column: span 2; aspect-ratio: 2; }
+    .gc-sq   { aspect-ratio: 1; }
+    .gc-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0);
+      display: flex; align-items: center; justify-content: center; transition: background .2s;
+    }
+    .gallery-cell:hover .gc-overlay { background: rgba(0,0,0,.22); }
+    .gc-zoom { font-size: 26px; opacity: 0; transform: scale(.7); transition: opacity .2s, transform .2s; }
+    .gallery-cell:hover .gc-zoom { opacity: 1; transform: scale(1); }
+    .gallery-empty {
+      grid-column: 1/-1; padding: 60px 20px; text-align: center;
+      color: var(--ink3); font-size: 14px;
+      border: 2px dashed var(--border); border-radius: var(--r);
+    }
+    .gallery-empty span { font-size: 36px; display: block; margin-bottom: 12px; }
+
+    /* ── Lightbox ── */
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(10,10,20,.88); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    #lightbox.open { display: flex; animation: fadeIn .2s ease; }
+    .lb-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+    .lb-inner {
+      position: relative; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,.55); max-width: 80vw; max-height: 82vh;
+      animation: lbPop .25s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes lbPop { from { transform:scale(.86); opacity:0; } to { transform:scale(1); opacity:1; } }
+    .lb-inner img { display: block; max-width: 80vw; max-height: 78vh; object-fit: contain; background: #111; }
+    .lb-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.72));
+      color: #fff; font-size: 14px; font-weight: 600; padding: 36px 20px 16px;
+    }
+    .lb-close {
+      position: absolute; top: 102px; right: 12px; width: 34px; height: 34px;
+      border-radius: 50%; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: background .15s; z-index: 2;
+    }
+    .lb-close:hover { background: rgba(0,0,0,.7); }
+    .lb-arrow {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 24px; cursor: pointer; margin: 0 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s; backdrop-filter: blur(4px);
+    }
+    .lb-arrow:hover { background: rgba(255,255,255,.28); }
+    .lb-counter {
+      position: absolute; top: 14px; left: 16px;
+      background: rgba(0,0,0,.45); color: #fff; font-size: 12px;
+      padding: 3px 10px; border-radius: 99px;
+    }
+
+    /* ── FAB ── */
+    .fab {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #1a1a2e; color: #fff; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(26,26,46,.35);
+      transition: transform .25s, background .2s; z-index: 500;
+    }
+    .fab:hover { background: #9b8ec4; transform: scale(1.1) rotate(90deg); }
+
+    /* ── Modals ── */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(10,10,20,.6); backdrop-filter: blur(7px);
+      z-index: 1000; align-items: center; justify-content: center;
+    }
+    .modal-backdrop.active { display: flex; animation: fadeIn .2s ease; }
+    .modal {
+      background: #fff; border-radius: 20px; padding: 2.4rem 2.2rem 2rem;
+      width: min(400px, 92vw); position: relative;
+      animation: lbPop .28s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 24px 80px rgba(10,10,20,.25);
+    }
+    .modal-title { font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .modal-sub { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink3); margin-bottom: 1.8rem; }
+    .modal label { display: block; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); font-weight: 600; margin-bottom: 6px; }
+    .modal input[type="password"] {
+      width: 100%; padding: .7rem 1rem; border: 1.5px solid var(--border);
+      border-radius: 10px; background: var(--bg); color: var(--ink);
+      font-size: .95rem; outline: none; transition: border-color .2s;
+      margin-bottom: 1.2rem; font-family: inherit;
+    }
+    .modal input:focus { border-color: #9b8ec4; }
+    .modal-error { color: #b84a3a; font-size: .75rem; margin-top: -.8rem; margin-bottom: .9rem; display: none; }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.1rem;
+      background: none; border: none; font-size: 1.3rem; color: var(--ink3); cursor: pointer;
+    }
+    .modal-close:hover { color: var(--ink); }
+    .btn-primary {
+      width: 100%; padding: .75rem 1rem; background: #1a1a2e; color: #fff;
+      border: none; border-radius: 10px; font-size: .8rem;
+      letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+      transition: background .2s; font-family: inherit; font-weight: 600;
+    }
+    .btn-primary:hover { background: #9b8ec4; }
+    .btn-primary:disabled { background: var(--ink3); cursor: not-allowed; }
+
+    /* ── Upload Area ── */
+    .upload-area {
+      border: 2px dashed var(--border); border-radius: 12px;
+      padding: 1.8rem 1.2rem; text-align: center;
+      cursor: pointer; transition: border-color .2s, background .2s; margin-bottom: 1.2rem;
+    }
+    .upload-area:hover, .upload-area.drag-over { border-color: #9b8ec4; background: #f8f5ff; }
+    .upload-area p { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-top: .5rem; }
+    .upload-area small { font-size: .65rem; color: #bbb; }
+
+    /* ── Progress ── */
+    #uploadProgress { display: none; margin-bottom: 1rem; }
+    .progress-track { background: #f0eeff; border-radius: 99px; height: 5px; overflow: hidden; margin-bottom: 6px; }
+    #progressBar { height: 100%; width: 0%; background: #9b8ec4; border-radius: 99px; transition: width .2s ease; }
+    #progressText { font-size: .68rem; letter-spacing: .12em; color: var(--ink3); text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nb">
+      <img src="assets/date (1)/1 - Copy.png  " alt="Logo" class="nb-logo">
+      <h1>Painter's<br/>Palette</h1>
+      <p>Art School · Kolkata</p>
+    </div>
+    <a href="index.html"><span class="ni" style="background:#FFF3B0;">🏠</span>Home</a>
+    <a href="about.html"><span class="ni" style="background:#FFE0CC;">👩‍🎨</span>About Us</a>
+    <a href="programs.html"><span class="ni" style="background:#CCF5E0;">📚</span>Programs</a>
+    <a href="exams.html"><span class="ni" style="background:#CCE8FF;">🏅</span>Examinations</a>
+    <a href="gallery.html" class="active"><span class="ni" style="background:#EDD5FF;">🖼️</span>Gallery</a>
+    <a href="testimonials.html"><span class="ni" style="background:#FFD6E5;">💬</span>Testimonials</a>
+    <a href="fees.html"><span class="ni" style="background:#FFF3B0;">💰</span>Fee Structure</a>
+    <a href="admissions.html"><span class="ni" style="background:#FFE0CC;">✏️</span>Admissions</a>
+    <a href="contact.html"><span class="ni" style="background:#CCE8FF;">📍</span>Contact Us</a>
+    <div class="nf">By <strong>Tanushree Das</strong><br/>Enrolments Open 2025</div>
+  </nav>
+
+  <main>
+    <div class="pw fi">
+      <p class="ey">Student Artwork</p>
+      <h2 style="font-family:Georgia,serif;font-size:38px;font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:6px;">Our Gallery</h2>
+      <div class="bar-left"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+      <!-- Card Stack -->
+      <div class="stack-section">
+        <div class="stack-wrapper" id="cardStack"></div>
+        <div class="stack-text"></div>
+      </div>
+
+      <!-- Featured Showcase -->
+      <div class="featured-showcase">
+        <div class="featured-image-wrap">
+          <img id="featuredImg" src="./assets/logo_white_bg.png" alt="Featured Art">
+        </div>
+        <div class="featured-content">
+            <h3 id="featuredTitle">Latest Uploaded Artwork</h3>
+          <p id="featuredDesc">This section highlights newly uploaded artwork from students of Painter's Palette.</p>
+          <button id="featuredBtn" onclick="window.location.href='gallery(2).html'">  View Artwork</button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </main>
+
+  <!-- FAB -->
+  <button class="fab" id="fabBtn" title="Upload artwork" aria-label="Upload artwork">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <line x1="11" y1="3" x2="11" y2="19"/><line x1="3" y1="11" x2="19" y2="11"/>
+    </svg>
+  </button>
+
+  <!-- Password Modal -->
+  <div class="modal-backdrop" id="passwordModal">
+    <div class="modal">
+      <button class="modal-close" id="closePasswordModal">&#215;</button>
+      <div class="modal-title">Access Upload</div>
+      <div class="modal-sub">Enter your secret phrase</div>
+      <label for="passwordInput">Secret Phrase</label>
+      <input type="password" id="passwordInput" placeholder="••••••••••••••••" autocomplete="off">
+      <div class="modal-error" id="passwordError">Incorrect phrase. Access denied.</div>
+      <button class="btn-primary" id="confirmPassword">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal">
+      <button class="modal-close" id="closeUploadModal">&#215;</button>
+      <div class="modal-title">Upload Artwork</div>
+      <div class="modal-sub">Add to the gallery</div>
+      <div class="upload-area" id="uploadArea">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9b8ec4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 22V10M10 16l6-6 6 6"/><path d="M6 26h20"/>
+        </svg>
+        <p>Tap or drag images here</p>
+        <small>JPG · PNG · WEBP · GIF</small>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+      <div id="uploadProgress">
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="progressText"></div>
+      </div>
+      <button class="btn-primary" id="triggerUpload">Browse Device</button>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <div class="lb-wrap">
+      <button class="lb-arrow" id="lbPrev">&#8249;</button>
+      <div class="lb-inner">
+        <img id="lbImg" src="" alt=""/>
+        <div class="lb-caption" id="lbCaption"></div>
+        <div class="lb-counter" id="lbCounter"></div>
+        <button class="lb-close" id="lbClose">✕</button>
+      </div>
+      <button class="lb-arrow" id="lbNext">&#8250;</button>
+    </div>
+  </div>
+
+  <script>
+  const IMGBB_API_KEY = '1ef0ea63a002c7a6008f9aa1802b95b1';
+  const CORRECT_PASSWORD = "painter's palette";
+
+  // 🔥 REPLACE ONLY THESE 2
+  const JSONBIN_BIN_ID = "69dd11f3aaba882197f4e0de ";
+  const JSONBIN_API_KEY = "$2a$10$Dctz1i4WG75XKFv46BWAreyMp3Rejxvg0GHo8TiEAEhe/dNRE489i";
+
+  const PLACEHOLDER = {
+    url: './assets/logo_white_bg.png',
+    label: '@painterspalette'
+  };
+
+  let IMAGES = [];
+  let featuredIndex = 0;
+  let lbPool = [], lbIdx = 0;
+  let STACK = [];
+
+  const LAYOUT = ['gc-wide','gc-sq','gc-sq','gc-sq','gc-wide','gc-sq','gc-sq','gc-sq'];
+
+  // ── JSONBIN FUNCTIONS ─────────────────────────────────────────
+  async function getStoredImages() {
+    try {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+        headers: {
+          "X-Access-Key": JSONBIN_API_KEY
+        }
+      });
+
+      const data = await res.json();
+      return data.record.gallery || [];
+    } catch (err) {
+      console.error(err);
+      return [];
+    }
+  }
+
+  async function saveURL(url) {
+    const current = await getStoredImages();
+
+    current.push({
+      url: url,
+      label: "@painterspalette"
+    });
+
+    await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Access-Key": JSONBIN_API_KEY
+      },
+      body: JSON.stringify({
+        gallery: current
+      })
+    });
+  }
+
+  // ── FEATURED IMAGE ───────────────────────────────────────────
+  function updateFeatured() {
+    if (!IMAGES.length) return;
+
+    const item = IMAGES[featuredIndex % IMAGES.length];
+
+    document.getElementById('featuredImg').src = item.url;
+    document.getElementById('featuredTitle').textContent = item.label;
+    document.getElementById('featuredDesc').textContent =
+      "A beautiful student artwork from Painter's Palette.";
+  }
+
+  setInterval(() => {
+    if (!IMAGES.length) return;
+    featuredIndex = (featuredIndex + 1) % IMAGES.length;
+    updateFeatured();
+  }, 4000);
+
+  // ── LIGHTBOX ────────────────────────────────────────────────
+  function openLightbox(pool, index) {
+    lbPool = pool;
+    lbIdx = index;
+    renderLb();
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function renderLb() {
+    const item = lbPool[lbIdx];
+    document.getElementById('lbImg').src = item.url;
+    document.getElementById('lbCaption').textContent = item.label;
+    document.getElementById('lbCounter').textContent =
+      `${lbIdx + 1} / ${lbPool.length}`;
+  }
+
+  function closeLb() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => {
+    lbIdx = (lbIdx - 1 + lbPool.length) % lbPool.length;
+    renderLb();
+  });
+  document.getElementById('lbNext').addEventListener('click', () => {
+    lbIdx = (lbIdx + 1) % lbPool.length;
+    renderLb();
+  });
+
+  // ── GRID ────────────────────────────────────────────────────
+  async function buildGrid() {
+    const grid = document.getElementById('galleryGrid');
+    grid.innerHTML = '';
+
+    if (!IMAGES.length) {
+      grid.innerHTML = `<div class="gallery-empty"><span>🖼️</span>No artwork yet.</div>`;
+      return;
+    }
+
+    IMAGES.forEach((img, i) => {
+      const cell = document.createElement('div');
+      cell.className = `gallery-cell ${LAYOUT[i % LAYOUT.length]}`;
+      cell.innerHTML = `
+        <img src="${img.url}" alt="${img.label}">
+        <div class="gc-overlay"><span class="gc-zoom">🔍</span></div>
+      `;
+      cell.addEventListener('click', () => openLightbox(IMAGES, i));
+      grid.appendChild(cell);
+    });
+  }
+
+  // ── CARD STACK ──────────────────────────────────────────────
+  function refreshStack() {
+    const container = document.getElementById('cardStack');
+    container.innerHTML = '';
+
+    STACK = IMAGES.slice(0, 6);
+
+    STACK.forEach((card, i) => {
+      const el = document.createElement('div');
+      el.className = 's-card';
+      el.style.zIndex = i + 1;
+      el.style.transform = `rotate(${i * 4}deg) scale(${1 - i * 0.05})`;
+
+      el.innerHTML = `
+        <img src="${card.url}">
+        <div class="s-card-label">${card.label}</div>
+      `;
+
+      container.appendChild(el);
+    });
+  }
+
+  // ── INIT ────────────────────────────────────────────────────
+  async function initializeGallery() {
+    IMAGES = await getStoredImages();
+
+    if (!IMAGES.length) {
+      IMAGES = Array(6).fill(PLACEHOLDER);
+    }
+
+    await buildGrid();
+    refreshStack();
+    updateFeatured();
+  }
+
+  initializeGallery();
+
+  // ── MODALS ──────────────────────────────────────────────────
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  document.getElementById('fabBtn').addEventListener('click', function () {
+    openModal('passwordModal');
+  });
+
+  document.getElementById('closePasswordModal').addEventListener('click', function () {
+    closeModal('passwordModal');
+  });
+
+  document.getElementById('closeUploadModal').addEventListener('click', function () {
+    closeModal('uploadModal');
+  });
+
+  // ── PASSWORD CHECK ──────────────────────────────────────────
+  document.getElementById('confirmPassword').addEventListener('click', function () {
+    const entered = document.getElementById('passwordInput').value.trim().toLowerCase();
+
+    if (entered === CORRECT_PASSWORD) {
+      closeModal('passwordModal');
+      openModal('uploadModal');
+    } else {
+      document.getElementById('passwordError').style.display = 'block';
+    }
+  });
+
+  // ── FILE INPUT FIXED ────────────────────────────────────────
+  const fileInput = document.getElementById('fileInput');
+  const uploadArea = document.getElementById('uploadArea');
+  const triggerUpload = document.getElementById('triggerUpload');
+
+  triggerUpload.addEventListener('click', function () {
+    fileInput.click();
+  });
+
+  uploadArea.addEventListener('click', function () {
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', function () {
+    handleFiles(fileInput.files);
+  });
+
+  // ── IMGBB UPLOAD ────────────────────────────────────────────
+  async function uploadToImgBB(file) {
+    const fd = new FormData();
+    fd.append('image', file);
+
+    const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+      method: 'POST',
+      body: fd
+    });
+
+    const data = await res.json();
+    return data.data.url;
+  }
+
+  // ── HANDLE FILES ────────────────────────────────────────────
+  async function handleFiles(files) {
+    if (!files || !files.length) return;
+
+    for (const file of files) {
+      try {
+        const url = await uploadToImgBB(file);
+        await saveURL(url);
+      } catch (err) {
+        console.error(err);
+        alert("Upload failed");
+      }
+    }
+
+    IMAGES = await getStoredImages();
+    await buildGrid();
+    refreshStack();
+    updateFeatured();
+
+    closeModal('uploadModal');
+    fileInput.value = '';
+  }
+</script>
+</body>
+</html>
